@@ -50,6 +50,7 @@ def test_dodd_restrepo():
     o3.uniaxial_material.DoddRestrepo(osi, fy=1.0, fsu=1.0, esh=1.0, esu=1.0, youngs=1.0, eshi=1.0, fshi=1.0, omega_fac=1.0)
 
 
+@pytest.mark.skip(reason='OpenSees has removed this material from its compiled builds')
 def test_ramberg_osgood_steel():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.RambergOsgoodSteel(osi, fy=1.0, e0=1.0, a=1.0, n=1.0)
