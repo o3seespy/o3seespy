@@ -8,31 +8,15 @@ Pre-release
 3.4.0.8 (2026-12-04)
 --------------------
 * Can use the `opensees` package as the backend when `openseespy` is not installed
-* Releases are now built and published to PyPI by GitHub Actions
 
 3.4.0.7 (2024-11-22)
 --------------------
-* No code changes: updated the deployment requirements
-
-3.4.0.6 (2024-11-14)
---------------------
-* No code changes: deployment now uses Python 3.10 (not published to PyPI)
-
-3.4.0.5 (2024-11-14)
---------------------
-* No code changes: deployment now uses Python 3.12 (not published to PyPI)
-
-3.4.0.4 (2024-11-14)
---------------------
 * Fixed issue with Aggregator
 * Fixed issue with rflag in zero length changing from float to int in OpenSees.cpp
-
-3.4.0.3 (2024-03-28)
---------------------
 * Updates for PDMY02 and CYCLIQCPSP
 * Added `den` to objects in consistent manner referring to mass density
 
-3.2.0.7 (2022-12-13)
+3.2.0.8 (2022-12-13)
 --------------------
 * Allow saving results with a prefix for file names
 * Improved support for variable transient analysis

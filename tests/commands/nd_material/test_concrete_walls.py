@@ -1,5 +1,11 @@
+import sys
+
 import o3seespy as o3  # for testing only
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform == 'win32',
+    reason='PlaneStressUserMaterial corrupts the heap in the Windows OpenSees build and crashes Python')
 
 
 def test_plane_stress_user_material():
