@@ -1,4 +1,4 @@
-openseespy==3.1.5.12
+openseespy>=3.7
 numpy
 sfsimodels
 

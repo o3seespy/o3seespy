@@ -214,22 +214,41 @@ Tests are run with pytest
 
 * Locally run: ``pytest`` on the command line.
 
-* Tests are run on every push using travis, see the ``.travis.yml`` file
+* Run on GitHub Actions (Linux, Python 3.10 and 3.12) for every release, see ``.github/workflows/release.yaml``
 
 
 Deployment
 ----------
 
-To deploy the package to pypi.com you need to:
+Releases are built and published to PyPI by GitHub Actions
+(``.github/workflows/release.yaml``) using PyPI trusted publishing, so no PyPI
+password or token is stored anywhere. Pushing a version tag starts the release.
 
-1. Push to the *pypi* branch. This executes the tests on circleci.com
+1. Update the version in ``o3seespy/__about__.py`` (e.g. ``3.4.0.9``) and add an entry to ``HISTORY.rst``.
 
-2. Create a git tag and push to github, run: ``trigger_deploy.py`` or manually:
+2. Run the tests locally: ``pytest tests --ignore=tests/wrap/``
+
+3. Commit, then push master and the tag. Run ``python trigger_deploy.py``, or manually:
 
 .. code:: bash
 
-    git tag 0.5.2 -m "version 0.5.2"
-    git push --tags origin pypi
+    git push origin master
+    git tag 3.4.0.9 -m "version 3.4.0.9"
+    git push origin 3.4.0.9
+
+4. Watch the *Release to PyPI* run on the repository's Actions tab (or ``gh run watch``).
+   It tests on Python 3.10 and 3.12, checks the tag matches ``__about__.py``, builds the
+   sdist and wheel and publishes them. If the tests fail nothing is published:
+   fix the problem, then move the tag to the new commit and push it again:
+
+.. code:: bash
+
+    git push origin :refs/tags/3.4.0.9
+    git tag -f 3.4.0.9 -m "version 3.4.0.9"
+    git push origin 3.4.0.9
+
+The PyPI trusted publisher for o3seespy is set to the repository ``o3seespy/o3seespy``,
+workflow ``release.yaml`` and environment ``pypi``; renaming any of these stops publishing.
 
 
 Documentation

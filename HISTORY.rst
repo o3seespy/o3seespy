@@ -10,6 +10,18 @@ Pre-release
 * Can use the `opensees` package as the backend when `openseespy` is not installed
 * Releases are now built and published to PyPI by GitHub Actions
 
+3.4.0.7 (2024-11-22)
+--------------------
+* No code changes: updated the deployment requirements
+
+3.4.0.6 (2024-11-14)
+--------------------
+* No code changes: deployment now uses Python 3.10 (not published to PyPI)
+
+3.4.0.5 (2024-11-14)
+--------------------
+* No code changes: deployment now uses Python 3.12 (not published to PyPI)
+
 3.4.0.4 (2024-11-14)
 --------------------
 * Fixed issue with Aggregator
