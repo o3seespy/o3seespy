@@ -5,6 +5,11 @@ History
 Pre-release
 -----------
 
+3.4.0.8 (2026-12-04)
+--------------------
+* Can use the `opensees` package as the backend when `openseespy` is not installed
+* Releases are now built and published to PyPI by GitHub Actions
+
 3.4.0.4 (2024-11-14)
 --------------------
 * Fixed issue with Aggregator
