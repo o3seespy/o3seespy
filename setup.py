@@ -14,12 +14,13 @@ setup(name='o3seespy',
       version=about['__version__'],
       description='Object-oriented native Python version of OpenSees',
       long_description=readme,  # + '\n\n' + history,
-      url='',
+      long_description_content_type='text/x-rst',
+      url='https://github.com/o3seespy/o3seespy',
       author=about['__author__'],
       author_email='mmi46@uclive.ac.nz',
       license=about['__license__'],
       package_data={
-            'o3seespy': ['o3seespy/command/mat_recorder_options.csv'],
+            'o3seespy': ['command/mat_recorder_options.csv'],
         },
       include_package_data=True,
       classifiers=[
@@ -27,6 +28,8 @@ setup(name='o3seespy',
           'Intended Audience :: Science/Research',
           'Topic :: Scientific/Engineering',
           'Programming Language :: Python :: 3',
+          'Programming Language :: Python :: 3.10',
+          'Programming Language :: Python :: 3.12',
       ],
       packages=find_packages(exclude=['contrib', 'docs', 'tests', 'tests.*', 'examples',
                                       '_auto_build', '.github']),
@@ -43,7 +46,7 @@ setup(name='o3seespy',
       extras_require={
           'test': ['pytest'],
       },
-      python_requires='>=3',
+      python_requires='>=3.10',
       zip_safe=False)
 
 
