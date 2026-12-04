@@ -780,6 +780,8 @@ def build_obj_docstring(op_class_name, base_class_name, obj_blurb):
 
         para.append(force_line_char_limit(w4 + f'{"".join(lines)}', w4))
     para.append(w4 + '"""')
+    if '\\' in ''.join(para):  # backslashes (e.g. LaTeX) need a raw string
+        para[0] = w4 + 'r"""'
     return para
 
 def force_line_char_limit(line, indent):
@@ -835,7 +837,7 @@ def build_init_method_docstring(classname, pms, pms_ordered):
         descr = force_line_char_limit(w12 + f'{pdes}', w12)
         dstr.append(descr)
     dstr.append(w8 + '"""')
-    if 'math:' in ''.join(dstr):
+    if 'math:' in ''.join(dstr) or '\\' in ''.join(dstr):
         dstr[0] = w8 + 'r"""'
     return dstr
 
@@ -892,7 +894,7 @@ def build_fn_docstring(fn_blurb, pms, pms_ordered):
         descr = force_line_char_limit(w12 + f'{pdes}', w12)
         para.append(descr)
     para.append(w4 + '"""')
-    if use_raw:
+    if use_raw or '\\' in ''.join(para):
         para[0] = w4 + 'r"""'
     return para
 
