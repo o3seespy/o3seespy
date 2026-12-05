@@ -1,5 +1,6 @@
 import o3seespy as o3  # for testing only
 import pytest
+from tests.commands.uniaxial_material.backend import needs_openseespy_3_8
 
 
 def test_steel02():
@@ -66,11 +67,13 @@ def test_steel01thermal():
 
 
 
+@needs_openseespy_3_8
 def test_asd_steel1d():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.ASDSteel1D(osi, e_mod=200000.0, sy=420.0, su=600.0, eu=0.06)
 
 
+@needs_openseespy_3_8
 def test_asd_steel1d_options():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.ASDSteel1D(osi, e_mod=200000.0, sy=420.0, su=600.0, eu=0.06, implex=True,

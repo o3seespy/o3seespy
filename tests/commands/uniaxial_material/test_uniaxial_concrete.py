@@ -1,5 +1,6 @@
 import o3seespy as o3  # for testing only
 import pytest
+from tests.commands.uniaxial_material.backend import needs_openseespy_3_8
 
 def test_concrete01():
     osi = o3.OpenSeesInstance(ndm=2)
@@ -148,6 +149,7 @@ def test_confined_concrete():
     o3.uniaxial_material.ConfinedConcrete(osi, sec_type='C', fpc=-30.0, ec=25000.0, l1=400.0, phis=10.0, big_s=100.0, fyh=400.0, es0=200000.0, ha_ratio=0.01, mu=10.0, phi_lon=20.0, epscu=0.01, nu=0.2)
 
 
+@needs_openseespy_3_8
 def test_creep_shrinkage_aci209():
     osi = o3.OpenSeesInstance(ndm=2)
     other = o3.uniaxial_material.Elastic(osi, e_mod=30000.0)
