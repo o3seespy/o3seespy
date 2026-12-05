@@ -241,9 +241,13 @@ def test_mod_imk_pinching02():
     o3.uniaxial_material.ModIMKPinching02(osi, k0=10000.0, as_plus=0.03, as_neg=0.03, my_plus=100.0, my_neg=-100.0, fpr_pos=0.5, fpr_neg=0.5, a_pinch=0.5, lamda_s=0.5, lamda_d=0.5, lamda_a=0.5, lamda_k=0.5, c_s=1.0, c_d=1.0, c_a=1.0, c_k=1.0, theta_p_plus=0.025, theta_p_neg=0.025, theta_pc_plus=0.2, theta_pc_neg=0.2, res_pos=0.2, res_neg=0.2, frac_disp_pos=0.4, frac_disp_neg=0.4, d_plus=1.0, d_neg=1.0)
 
 
-@pytest.mark.skip(reason='o3seespy has no wrappers for the hystereticBackbone, unloadingRule, stiffnessDegradation and strengthDegradation commands that OOHysteretic needs')
 def test_oo_hysteretic():
     osi = o3.OpenSeesInstance(ndm=2)
+    # o3seespy has no classes for these commands yet, so they are sent directly
+    osi.to_process('hystereticBackbone', ['Multilinear', 1, 0.002, 100.0, 0.01, 150.0, 0.05, 160.0])
+    osi.to_process('unloadingRule', ['Constant', 1, 0.5, 0.5])
+    osi.to_process('stiffnessDegradation', ['Constant', 1, 0.5, 0.5])
+    osi.to_process('strengthDegradation', ['Constant', 1, 0.5, 0.5])
     o3.uniaxial_material.OOHysteretic(osi, b_tag_pos=1, unl_rule_tag_pos=1, stf_deg_tag_pos=1, str_deg_tag_pos=1)
 
 

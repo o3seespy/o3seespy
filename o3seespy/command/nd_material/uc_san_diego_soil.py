@@ -603,3 +603,76 @@ class PressureDependMultiYield03(NDMaterialBase):
     @den.setter
     def den(self, value):
         self.rho = value
+
+
+class MultiYieldSurfaceClay(NDMaterialBase):
+    """
+    The MultiYieldSurfaceClay NDMaterial Class
+
+    This command is used to construct a multi-yield surface (nested surface) J2 plasticity material for simulating the
+    monotonic or cyclic response of clay materials under fully undrained conditions.
+    """
+    op_type = 'MultiYieldSurfaceClay'
+
+    def __init__(self, osi, nd, rho, ref_shear_modul, ref_bulk_modul, cohesi, peak_shear_stra, friction_ang=None,
+                 ref_press=None, press_depend_coe=None, no_yield_surf=None):
+        """
+        Initial method for MultiYieldSurfaceClay
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        nd: int
+            Number of dimensions, 2 for plane-strain, and 3 for 3d analysis
+        rho: float
+            Saturated soil mass density
+        ref_shear_modul: float
+            Reference low-strain shear modulus, specified at a reference mean effective confining pressure
+        ref_bulk_modul: float
+            Reference bulk modulus, specified at a reference mean effective confining pressure
+        cohesi: float
+            Apparent cohesion at zero effective confinement
+        peak_shear_stra: float
+            An octahedral shear strain at which the maximum shear strength is reached
+        friction_ang: float, optional
+            Friction angle at peak shear strength, in degrees (default is 0)
+        ref_press: float, optional
+            Reference mean effective confining pressure at which ref_shear_modul and ref_bulk_modul are defined (default
+            is 100)
+        press_depend_coe: float, optional
+            A positive constant defining variations of shear and bulk modulus as a function of the instantaneous
+            effective confinement (default is 0.0)
+        no_yield_surf: int, optional
+            Number of yield surfaces, including the outermost surface (default is 20)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=3)
+        >>> o3.nd_material.MultiYieldSurfaceClay(osi, nd=2, rho=1.5, ref_shear_modul=15000.0, ref_bulk_modul=75000.0, cohesi=30.0, peak_shear_stra=0.1)
+        """
+        self.osi = osi
+        self.nd = int(nd)
+        self.rho = float(rho)
+        self.ref_shear_modul = float(ref_shear_modul)
+        self.ref_bulk_modul = float(ref_bulk_modul)
+        self.cohesi = float(cohesi)
+        self.peak_shear_stra = float(peak_shear_stra)
+        self.friction_ang = None if friction_ang is None else float(friction_ang)
+        self.ref_press = None if ref_press is None else float(ref_press)
+        self.press_depend_coe = None if press_depend_coe is None else float(press_depend_coe)
+        self.no_yield_surf = None if no_yield_surf is None else int(no_yield_surf)
+        if osi is not None:
+            osi.n_mat += 1
+            self._tag = osi.n_mat
+        self._parameters = [self.op_type, self._tag, self.nd, self.rho, self.ref_shear_modul, self.ref_bulk_modul, self.cohesi, self.peak_shear_stra]
+        special_pms = ['friction_ang', 'ref_press', 'press_depend_coe', 'no_yield_surf']
+        for pm in special_pms:
+            if getattr(self, pm) is not None:
+                self._parameters += [getattr(self, pm)]
+            else:
+                break
+        if osi is None:
+            self.built = 0
+        if osi is not None:
+            self.to_process(osi)

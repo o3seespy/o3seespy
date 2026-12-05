@@ -121,8 +121,7 @@ class BrickUP(ElementBase):
         Examples
         --------
         >>> import o3seespy as o3
-        >>> # Example is currently not working
-        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=4)
         >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]
         >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
         >>> mat = o3.nd_material.ElasticIsotropic(osi, 1, 0.45)
@@ -267,8 +266,7 @@ class BbarBrickUP(ElementBase):
         Examples
         --------
         >>> import o3seespy as o3
-        >>> # Example is currently not working
-        >>> osi = o3.OpenSeesInstance(ndm=3)
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=4)
         >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]
         >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
         >>> mat = o3.nd_material.ElasticIsotropic(osi, 1, 0.45)
@@ -338,10 +336,14 @@ class N94QuadUP(ElementBase):
         Examples
         --------
         >>> import o3seespy as o3
-        >>> # Example is currently not working
-        >>> osi = o3.OpenSeesInstance(ndm=2)
-        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0.5, 0.5, 0.5]]
-        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> from types import SimpleNamespace
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5], [0.5, 0.5]]
+        >>> ele_nodes = []
+        >>> for x in range(len(coords)):  # only the four corner nodes have a pressure DOF
+        >>>     osi.n_node += 1
+        >>>     osi.to_process('node', [osi.n_node, *coords[x], '-ndf', 3 if x < 4 else 2])
+        >>>     ele_nodes.append(SimpleNamespace(tag=osi.n_node))
         >>> mat = o3.nd_material.ElasticIsotropic(osi, 1, 0.45)
         >>> o3.element.N94QuadUP(osi, ele_nodes=ele_nodes, thick=1.0, mat=mat, bulk=1.0, fmass=1.0, h_perm=1.0, v_perm=1.0, b1=0, b2=0)
         """
@@ -411,10 +413,16 @@ class N208BrickUP(ElementBase):
         Examples
         --------
         >>> import o3seespy as o3
-        >>> # Example is currently not working
-        >>> osi = o3.OpenSeesInstance(ndm=3)
-        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]
-        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> from types import SimpleNamespace
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=4)
+        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1],
+        >>>           [0.5, 0, 0], [1, 0.5, 0], [0.5, 1, 0], [0, 0.5, 0], [0.5, 0, 1], [1, 0.5, 1], [0.5, 1, 1],
+        >>>           [0, 0.5, 1], [0, 0, 0.5], [1, 0, 0.5], [1, 1, 0.5], [0, 1, 0.5]]
+        >>> ele_nodes = []
+        >>> for x in range(len(coords)):  # only the eight corner nodes have a pressure DOF
+        >>>     osi.n_node += 1
+        >>>     osi.to_process('node', [osi.n_node, *coords[x], '-ndf', 4 if x < 8 else 3])
+        >>>     ele_nodes.append(SimpleNamespace(tag=osi.n_node))
         >>> mat = o3.nd_material.ElasticIsotropic(osi, 1, 0.45)
         >>> o3.element.N208BrickUP(osi, ele_nodes=ele_nodes, mat=mat, bulk=1.0, fmass=1.0, perm_x=1.0, perm_y=1.0, perm_z=1.0, b_x=0, b_y=0, b_z=0)
         """
