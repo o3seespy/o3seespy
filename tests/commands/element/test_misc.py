@@ -1,3 +1,4 @@
+import sys
 from types import SimpleNamespace
 
 import o3seespy as o3  # for testing only
@@ -57,6 +58,7 @@ def test_pml():
                    big_r=1e-8, rd_half_width_x=10.0, depth=5.0, alpha=0.0, beta=0.0)
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='creating PML2D_12 crashes openseespy 3.8 on Windows')
 def test_pml2d12():
     osi = o3.OpenSeesInstance(ndm=2, ndf=2)
     coords = [[10, -2], [11, -2], [11, -1], [10, -1]]

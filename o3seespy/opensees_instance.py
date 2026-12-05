@@ -52,8 +52,8 @@ class OpenSeesInstance(object):
         self.logfile_name = None
         parameters = ["BasicBuilder", "-ndm", ndm]
         if ndf is not None:
-            if ndf not in [1, 2, 3, 4, 6]:
-                raise ValueError("ndm must be: 1, 2, 3, 4, 6")
+            if int(ndf) != ndf or ndf < 1:
+                raise ValueError("ndf must be a positive integer")
             self.ndf = int(ndf)
             parameters += ["-ndf", self.ndf]
         else:
@@ -201,8 +201,8 @@ class _OpenSeesInstanceTestMP(OpenSeesInstance):
         self._state = state  # 0=execute line by line, 1=export to raw openseespy, 2=export reloadable json
         parameters = ["BasicBuilder", "-ndm", ndm]
         if ndf is not None:
-            if ndf not in [1, 2, 3, 6]:
-                raise ValueError("ndm must be: 1, 2, 3, 6")
+            if int(ndf) != ndf or ndf < 1:
+                raise ValueError("ndf must be a positive integer")
             self.ndf = int(ndf)
             parameters += ["-ndf", self.ndf]
         else:

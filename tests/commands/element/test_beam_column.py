@@ -174,8 +174,7 @@ def test_disp_beam_column_thermal():
 
 
 def test_disp_beam_column_warping():
-    osi = o3.OpenSeesInstance(ndm=3)
-    osi.to_process('model', ['BasicBuilder', '-ndm', 3, '-ndf', 7])
+    osi = o3.OpenSeesInstance(ndm=3, ndf=7)
     coords = [[0, 0, 0], [3, 0, 0]]
     ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(2)]
     transf = o3.geom_transf.Corotational3D(osi, vecxz=[0.0, 0.0, 1.0])
@@ -310,8 +309,7 @@ def test_mixed_beam_column_asym():
 
 
 def test_elastic_beam_column_warping():
-    osi = o3.OpenSeesInstance(ndm=3)
-    osi.to_process('model', ['BasicBuilder', '-ndm', 3, '-ndf', 7])
+    osi = o3.OpenSeesInstance(ndm=3, ndf=7)
     coords = [[0, 0, 0], [3, 0, 0]]
     ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(2)]
     transf = o3.geom_transf.Corotational3D(osi, vecxz=[0.0, 0.0, 1.0])

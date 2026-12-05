@@ -275,14 +275,14 @@ class MINI(ElementBase):
     """
     The MINI Element Class
 
-    This command is used to construct a MINI element object, a PFEM triangle (ndm=2) or tetrahedron (ndm=3) for
-    incompressible fluid with velocity nodes and an internal bubble node. The pressure nodes are created by the
-    element.
+    This command is used to construct a MINI element object, a two-dimensional PFEM triangle for incompressible
+    fluid (OpenSees parses ``MINI`` with ``PFEMElement2Dmini``). It has three velocity nodes and an internal bubble
+    node that the element creates itself; each velocity node needs a pressure node (``pressureConstraint``).
 
     """
     op_type = 'MINI'
 
-    def __init__(self, osi, ele_nodes, rho, mu, b1, b2, thickness, kappa, b3=None):
+    def __init__(self, osi, ele_nodes, rho, mu, b1, b2, thickness=None, kappa=None):
         """
         Initial method for MINI
 
@@ -290,7 +290,8 @@ class MINI(ElementBase):
         ----------
         osi: o3seespy.OpenSeesInstance
         ele_nodes: list
-            A list of three element nodes (ndm=2) or four element nodes (ndm=3)
+            The three velocity nodes of the triangle, then the bubble node: an object with the ``tag`` of a node
+            that does not exist yet (the element creates it)
         rho: float
             Fluid density
         mu: float
@@ -299,20 +300,21 @@ class MINI(ElementBase):
             Body force in x direction
         b2: float
             Body force in y direction
-        thickness: float
-            Element thickness
-        kappa: float
-            Bulk modulus of the fluid
-        b3: float, optional
-            Body force in z direction, required for a three-dimensional model (four nodes), leave as None for a
-            two-dimensional model (three nodes)
+        thickness: float, optional
+            Element thickness (OpenSees default 1.0)
+        kappa: float, optional
+            Bulk modulus of the fluid, requires ``thickness`` (OpenSees default -1, incompressible)
 
         Examples
         --------
         >>> import o3seespy as o3
+        >>> from types import SimpleNamespace
         >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
         >>> coords = [[0, 0], [1, 0], [0, 1]]
         >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> for node in ele_nodes:
+        >>>     osi.to_process('pressureConstraint', [node.tag, node.tag + 100])
+        >>> ele_nodes.append(SimpleNamespace(tag=200))
         >>> o3.element.MINI(osi, ele_nodes=ele_nodes, rho=1000.0, mu=1.0e-3, b1=0.0, b2=-9.81, thickness=1.0, kappa=2.0e9)
         """
         self.osi = osi
@@ -322,13 +324,15 @@ class MINI(ElementBase):
         self.mu = float(mu)
         self.b1 = float(b1)
         self.b2 = float(b2)
-        self.b3 = None if b3 is None else float(b3)
-        self.thickness = float(thickness)
-        self.kappa = float(kappa)
+        self.thickness = None if thickness is None else float(thickness)
+        self.kappa = None if kappa is None else float(kappa)
+        if self.kappa is not None and self.thickness is None:
+            raise ValueError('kappa requires thickness')
         osi.n_ele += 1
         self._tag = osi.n_ele
         self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.rho, self.mu, self.b1, self.b2]
-        if self.b3 is not None:
-            self._parameters.append(self.b3)
-        self._parameters += [self.thickness, self.kappa]
+        if self.thickness is not None:
+            self._parameters.append(self.thickness)
+        if self.kappa is not None:
+            self._parameters.append(self.kappa)
         self.to_process(osi)

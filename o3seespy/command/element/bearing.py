@@ -2670,7 +2670,8 @@ class MultiFP2d(ElementBase):
             Axial load on the bearing
         axial_case: int, optional
             How the axial load is treated: 0 (``-W0``) constant ``w0``, 1 (``-WC``, default) compression only from the
-            model, 2 (``-WT``) compression and tension from the model
+            model, 2 (``-WT``) compression and tension from the model. 1 is not sent, as it is the default: the
+            OpenSees parser (OPS_MultiFP2d) fails on any axial flag, so 0 and 2 cannot be built
         frn_mat: obj, optional
             Object associated with previously-defined uniaxial_material for the friction (material option)
         vert_mat: obj, optional
@@ -2724,7 +2725,8 @@ class MultiFP2d(ElementBase):
             flags = {0: '-W0', 1: '-WC', 2: '-WT'}
             if self.axial_case not in flags:
                 raise ValueError('axial_case must be 0, 1 or 2')
-            self._parameters += [flags[self.axial_case]]
+            if self.axial_case != 1:  # the parser's default, and it rejects any axial flag
+                self._parameters += [flags[self.axial_case]]
         triple_args = [self.r, self.h, self.big_d, self.d, self.mu, self.k_vert]
         if self.frn_mat is not None or self.vert_mat is not None:
             if self.frn_mat is None or self.vert_mat is None:

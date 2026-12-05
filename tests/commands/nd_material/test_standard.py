@@ -1,6 +1,9 @@
 import o3seespy as o3  # for testing only
 import pytest
 
+from tests.commands.backend import needs_openseespy_3_8
+
+
 def test_elastic_isotropic():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.nd_material.ElasticIsotropic(osi, e_mod=1.0, nu=1.0, rho=0.0)
@@ -156,6 +159,7 @@ def test_truncated_dp():
     o3.nd_material.TruncatedDP(osi, ndm=3, rho=2.0, g_mod=1.0e10, k_mod=1.1e10, theta=0.11, alpha=2.6614e7, t=-2.0684e6, tol=1.0e-10)
 
 
+@needs_openseespy_3_8
 def test_linear_elastic_g_gmax():
     osi = o3.OpenSeesInstance(ndm=3, ndf=3)
     o3.nd_material.LinearElasticGGmax(osi, g_mod=50000.0, k_or_nu=0.3, rho=1.8, curve_type=3, chi=0.0, params=[20.0, 100.0, 1.0])
