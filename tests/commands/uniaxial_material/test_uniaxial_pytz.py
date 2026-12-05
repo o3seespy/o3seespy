@@ -16,24 +16,36 @@ def test_qz_simple1():
     o3.uniaxial_material.QzSimple1(osi, qz_type=1, qult=1.0, z50=1.0, suction=0.0, c=0.0)
 
 
-@pytest.mark.skip('need to define bulk elements')
 def test_py_liq1():
     osi = o3.OpenSeesInstance(ndm=2)
-    # Define nodes
-    node1 = o3.node.Node(osi, 0.0, 0.0)
-    node2 = o3.node.Node(osi, 1.0, 0.0)
-    node3 = o3.node.Node(osi, 1.0, 1.0)
-    node4 = o3.node.Node(osi, 0.0, 1.0)
-    # Define a simple elastic material
-    mat = o3.uniaxial_material.Elastic(osi, 1.0)
-    # Define an SSPquad element using the nodes
-    ssp_ele = o3.element.SSPquad(osi, [node1, node2, node3, node4], mat, 1.0, 1.0)
-    # Define the PyLiq1 material
-    o3.uniaxial_material.PyLiq1(osi, soil_type=1, pult=1.0, y50=1.0, cd=1.0, c=1.0, p_res=1.0, ele1=ssp_ele, ele2=ssp_ele)
+    # mean effective stress supplied by a time series, so no solid elements are needed
+    ts = o3.time_series.Constant(osi, factor=1.0)
+    o3.uniaxial_material.PyLiq1(osi, soil_type=1, pult=100.0, y50=0.01, cd=0.3, c=0.0, p_res=0.1, time_series=ts)
 
 
-@pytest.mark.skip('need to define bulk elements')
 def test_tz_liq1():
     osi = o3.OpenSeesInstance(ndm=2)
-    o3.uniaxial_material.TzLiq1(osi, tz_type=1, tult=1.0, z50=1.0, c=1.0, ele1=1.0, ele2=1.0)
+    ts = o3.time_series.Constant(osi, factor=1.0)
+    o3.uniaxial_material.TzLiq1(osi, tz_type=1, tult=10.0, z50=0.005, c=0.0, time_series=ts)
 
+
+def test_qz_liq1():
+    osi = o3.OpenSeesInstance(ndm=2)
+    ts = o3.time_series.Constant(osi, factor=1.0)
+    o3.uniaxial_material.QzLiq1(osi, qz_type=2, qult=500.0, z50=0.01, suction=0.0, c=0.0, alpha=0.3, time_series=ts)
+
+
+def test_qb_sand_cpt():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.QbSandCPT(osi, qp=15000.0, d=0.762, t=0.025, d_cpt=0.0357)
+
+
+def test_tz_sand_cpt():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TzSandCPT(osi, qc=10000.0, sigma=100.0, d=0.762, t=0.025, h=20.0, dz=1.0, d_cpt=0.0357,
+                                   pa=100.0, delta_f=29.0)
+
+
+def test_pyucla():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.PYUCLA(osi, soil_type=1, pult=100.0, y50=0.01, cd=0.3)
