@@ -8,7 +8,7 @@ class PM4Sand(NDMaterialBase):
     def __init__(self, osi, d_r, g_o, h_po, den, p_atm, h_o=-1.0, e_max=0.8, e_min=0.5, n_b=0.5, n_d=0.1, a_do=None,
                  z_max=None, c_z=250.0, c_e=None, phi_cv=33.0, nu=0.3, g_degr=2.0, c_dr=None, c_kaf=None, q_bolt=10.0,
                  r_bolt=1.5, m_par=0.01, f_sed=None, p_sed=None):
-        """
+        r"""
         This command is used to construct a 2-dimensional PM4Sand material.
 
         Parameters

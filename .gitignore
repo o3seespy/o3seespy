@@ -1,11 +1,10 @@
 
 .idea/
 o3seespy/.idea/
-o3seespy/__pycache__/
+__pycache__/
 o3seespy.egg-info/
 tests/matplotlibrc
 .cache/
-tests/__pycache__/
 .pytest_cache/
 dist/
 venv/

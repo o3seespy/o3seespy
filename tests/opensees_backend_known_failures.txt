@@ -1,0 +1,46 @@
+# Uniaxial material tests that fail on the opensees (xara) backend, 0.1.31.
+# The opensees-backend CI job deselects these and runs the rest, so it fails
+# only if a test that works on that backend stops working. openseespy is the
+# reference backend: these tests all pass there.
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_concrete04
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_concrete_zbh_fitted
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_concrete_zbh_original
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_concrete_zbh_smoothed
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_concretew_beta
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_creep_shrinkage_aci209
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_smooth_ps_concrete
+tests/commands/uniaxial_material/test_uniaxial_concrete.py::test_td_concrete_nl
+tests/commands/uniaxial_material/test_uniaxial_damper.py::test_damper
+tests/commands/uniaxial_material/test_uniaxial_damper.py::test_dowel_type_bezier
+tests/commands/uniaxial_material/test_uniaxial_damper.py::test_dowel_type_exponential
+tests/commands/uniaxial_material/test_uniaxial_damper.py::test_dowel_type_piecewise
+tests/commands/uniaxial_material/test_uniaxial_damper.py::test_hertz_damp
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_bouc_wen_infill
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_bwbn
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_ecc01
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_fatigue
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_hardening
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_hysteretic_sm
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_hysteretic_sm_options
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_min_max
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_path_independent
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_pinching_limit_state_material
+tests/commands/uniaxial_material/test_uniaxial_other.py::test_self_centering
+tests/commands/uniaxial_material/test_uniaxial_pytz.py::test_qb_sand_cpt
+tests/commands/uniaxial_material/test_uniaxial_pytz.py::test_tz_sand_cpt
+tests/commands/uniaxial_material/test_uniaxial_standard.py::test_backbone
+tests/commands/uniaxial_material/test_uniaxial_standard.py::test_flag_shape
+tests/commands/uniaxial_material/test_uniaxial_standard.py::test_multiplier
+tests/commands/uniaxial_material/test_uniaxial_standard.py::test_parallel
+tests/commands/uniaxial_material/test_uniaxial_standard.py::test_tension_only
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_asd_steel1d
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_asd_steel1d_options
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_ductile_fracture
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_pipe
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_simple_fracture
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel03
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel03_hardening
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel_drc
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel_drc_options
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel_mp
+tests/commands/uniaxial_material/test_uniaxial_steel.py::test_steel_mp_all_options
