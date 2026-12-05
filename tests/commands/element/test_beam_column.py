@@ -128,6 +128,7 @@ def test_beam_gt():
         lr=0.5, fc=1.2)
 
 
+@pytest.mark.skip(reason='openseespy 3.8 never returns from creating dispBeamColumn3dID (hangs)')
 def test_disp_beam_column3d_id():
     osi = o3.OpenSeesInstance(ndm=3)
     coords = [[0, 0, 0], [3, 0, 0]]

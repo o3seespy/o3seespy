@@ -1,6 +1,8 @@
 import o3seespy as o3  # for testing only
 import pytest
 
+from tests.commands.backend import needs_openseespy_3_8
+
 
 def test_two_node_link():
     osi = o3.OpenSeesInstance(ndm=2, ndf=3)
@@ -12,6 +14,7 @@ def test_two_node_link():
     o3.element.TwoNodeLink(osi, ele_nodes=ele_nodes, mats=mats, dirs=[1, 2], p_delta_vals=p_delta_vals)
 
 
+@needs_openseespy_3_8
 def test_two_node_link_section():
     osi = o3.OpenSeesInstance(ndm=2, ndf=3)
     coords = [[0, 0], [0, 1]]
@@ -36,6 +39,7 @@ def test_inerter():
                        p_delta_vals=[0.5, 0.5], damp=[[1.0, 0.0], [0.0, 1.0]], mass=1.0)
 
 
+@pytest.mark.skip(reason='openseespy blocks while creating the actuator, waiting for a TCP connection to the control system')
 def test_actuator():
     # the connection to the control system is only opened when the analysis starts
     osi = o3.OpenSeesInstance(ndm=2, ndf=2)

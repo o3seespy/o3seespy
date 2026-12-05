@@ -1,6 +1,6 @@
 import o3seespy as o3  # for testing only
 import pytest
-from tests.commands.uniaxial_material.backend import needs_openseespy_3_8
+from tests.commands.backend import needs_openseespy_3_8
 
 def test_concrete01():
     osi = o3.OpenSeesInstance(ndm=2)
