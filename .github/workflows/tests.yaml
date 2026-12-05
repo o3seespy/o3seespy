@@ -47,3 +47,32 @@ jobs:
           pip install -e .
       - name: Test
         run: python -m pytest tests --ignore=tests/wrap/ -v -rfEs
+
+  opensees-backend:
+    # The uniaxial material tests on the alternative `opensees` backend
+    # (xara), set up as ttpy-structural runs it on Windows. Informational:
+    # some materials are known to differ, so failures do not fail the run.
+    runs-on: windows-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install
+        # opensees 0.1.31 is the last release with a Windows wheel; its DLL
+        # needs the Intel runtimes from before 2026 (mkl_rt.2.dll).
+        run: |
+          python -m pip install --upgrade pip
+          pip install "opensees==0.1.31" "mkl<2026" "intel-fortran-rt<2026" "intel-cmplr-lib-rt<2026" "intel-openmp<2026" numpy pytest -r test-requirements.txt
+          pip install --no-deps -e .
+      - name: Put the Intel runtime on PATH
+        # The Fortran runtime finds a helper through PATH at start-up.
+        shell: pwsh
+        run: Add-Content $env:GITHUB_PATH "$env:pythonLocation\Library\bin"
+      - name: Test
+        run: python -m pytest tests/commands/uniaxial_material -v -rfEs
