@@ -27,9 +27,13 @@ def main():
              for l in open(log_file, encoding='utf8', errors='replace')]
     res = {}
     for l in lines:
+        # "node RESULT" without pytest-xdist, "[gw0] [ 1%] RESULT node" with it
         m = re.match(NODE + r' (PASSED|FAILED|SKIPPED|ERROR)', l)
         if m:
             res[m.group(1)] = {'result': RESULT[m.group(2)], 'note': ''}
+        m = re.match(r'\[gw\d+\] \[\s*\d+%\] (PASSED|FAILED|SKIPPED|ERROR) ' + NODE, l)
+        if m:
+            res[m.group(2)] = {'result': RESULT[m.group(1)], 'note': ''}
 
     # skip reasons are reported by file:line (the test's def or decorator line)
     line_to_node = {}
