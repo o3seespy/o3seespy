@@ -1,4 +1,7 @@
 import o3seespy as o3
+import pytest
+
+from tests.commands.backend import openseespy_older_than
 
 
 def test_pressure_depend_multi_yield():
@@ -22,6 +25,8 @@ def test_multi_yield_surface_clay():
     o3.nd_material.MultiYieldSurfaceClay(osi, nd=2, rho=1.5, ref_shear_modul=15000.0, ref_bulk_modul=75000.0, cohesi=30.0, peak_shear_stra=0.1)
 
 
+@pytest.mark.skipif(openseespy_older_than((3, 8)),
+                    reason='openseespy 3.7 rejects the numberOfYieldSurf argument ("invalid numberOfYieldSurf")')
 def test_pressure_independ_multi_yield():
     osi = o3.OpenSeesInstance(ndm=2, ndf=3)
     o3.nd_material.PressureIndependMultiYield(osi, nd=2, rho=1.8, g_mod_ref=1.3e4, bulk_mod_ref=6.5e4, cohesion=37.0,
