@@ -70,13 +70,8 @@ def test_hyperbolic_gap_material():
     o3.uniaxial_material.HyperbolicGapMaterial(osi, kmax=20300.0, kur=20300.0, rf=0.7, fult=-326.0, gap=-0.0254)
 
 
+@pytest.mark.skip(reason='o3seespy has no wrapper for the limitCurve command, and openseespy crashes if LimitState has no limit curve')
 def test_limit_state():
-    osi = o3.OpenSeesInstance(ndm=2)
-    o3.uniaxial_material.LimitState(osi, s1p=40.0, e1p=0.005, s2p=60.0, e2p=0.02, s3p=40.0, e3p=0.05, s1n=-40.0, e1n=-0.005, s2n=-60.0, e2n=-0.02, s3n=-40.0, e3n=-0.05, pinch_x=0.8, pinch_y=0.2, damage1=0.0, damage2=0.0, beta=0.4)
-
-
-@pytest.mark.skip(reason='o3seespy has no wrapper for the limitCurve command that LimitState needs when a limit curve is used')
-def test_limit_state_with_curve():
     osi = o3.OpenSeesInstance(ndm=2)
     curve = 1  # a limit curve with this tag would have to be defined with the limitCurve command
     o3.uniaxial_material.LimitState(osi, s1p=40.0, e1p=0.005, s2p=60.0, e2p=0.02, s3p=40.0, e3p=0.05, s1n=-40.0, e1n=-0.005, s2n=-60.0, e2n=-0.02, s3n=-40.0, e3n=-0.05, pinch_x=0.8, pinch_y=0.2, damage1=0.0, damage2=0.0, beta=0.4, curve=curve, curve_type=1)

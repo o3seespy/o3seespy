@@ -1096,8 +1096,8 @@ class LimitState(UniaxialMaterialBase):
         beta: float
             Power used to determine the degraded unloading stiffness based on ductility, m-b
         curve: obj, optional
-            The limit curve defining the limit surface (an object with a tag, or an integer tag). If not given the
-            material has no limit curve. Must be given together with curve_type.
+            The limit curve defining the limit surface (an object with a tag, or an integer tag). openseespy crashes
+            if LimitState has no limit curve, so it is required.
         curve_type: int, optional
             An integer defining the type of limitcurve (0 = no curve, 1 = axial curve, all other curves can be any other
             integer). Must be given together with curve.
@@ -1138,8 +1138,9 @@ class LimitState(UniaxialMaterialBase):
             self.degrade = None
         else:
             self.degrade = int(degrade)
-        if (curve is None) != (curve_type is None):
-            raise ValueError('curve and curve_type must be given together')
+        if curve is None or curve_type is None:
+            # openseespy 3.8 accepts LimitState without a curve, then crashes (segmentation fault)
+            raise ValueError('LimitState needs a limit curve: give curve and curve_type')
         if degrade is not None and curve is None:
             raise ValueError('degrade can only be given with a limit curve')
         if osi is not None:
