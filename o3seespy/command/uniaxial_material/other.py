@@ -739,7 +739,7 @@ class BarSlip(UniaxialMaterialBase):
     """
     op_type = 'BarSlip'
 
-    def __init__(self, osi, fc, fy, es, fu, eh, db, ld, nb, depth, height, bs_flag, otype, anc_lratio=1.0, damage=None, unit=None):
+    def __init__(self, osi, fc, fy, es, fu, eh, db, ld, nb, depth, height, bs_flag, otype, anc_lratio: float=None, damage=None, unit=None):
         """
         Initial method for BarSlip
 
@@ -777,7 +777,8 @@ class BarSlip(UniaxialMaterialBase):
             ``'column'``)
         anc_lratio: float, optional
             Floating point value defining the ratio of anchorage length used for the reinforcing bar to the dimension of
-            the joint in the direction of the reinforcing bar (optional, default: 1.0)
+            the joint in the direction of the reinforcing bar (optional, default: 1.0). Newer than
+            openseespy 3.8, which rejects it
         damage: str, optional
             String indicating the type of damage (optional, options: ``'damage1'`` (linear strength degradation),
             ``'damage2'`` (logarithmic strength degradation) or ``'nodamage'``). If not given OpenSees uses ``'damage1'``.
@@ -791,7 +792,7 @@ class BarSlip(UniaxialMaterialBase):
         --------
         >>> import o3seespy as o3
         >>> osi = o3.OpenSeesInstance(ndm=2)
-        >>> o3.uniaxial_material.BarSlip(osi, fc=4000.0, fy=60000.0, es=29000000.0, fu=90000.0, eh=300000.0, db=1.0, ld=30.0, nb=4, depth=24.0, height=24.0, bs_flag='strong', otype='column', anc_lratio=1.0, damage='damage1', unit='psi')
+        >>> o3.uniaxial_material.BarSlip(osi, fc=4000.0, fy=60000.0, es=29000000.0, fu=90000.0, eh=300000.0, db=1.0, ld=30.0, nb=4, depth=24.0, height=24.0, bs_flag='strong', otype='column', damage='damage1', unit='psi')
         """
         self.osi = osi
         self.fc = float(fc)
@@ -804,7 +805,7 @@ class BarSlip(UniaxialMaterialBase):
         self.nb = int(nb)
         self.depth = float(depth)
         self.height = float(height)
-        self.anc_lratio = float(anc_lratio)
+        self.anc_lratio = None if anc_lratio is None else float(anc_lratio)
         self.bs_flag = bs_flag
         self.otype = otype
         self.damage = damage
@@ -814,7 +815,10 @@ class BarSlip(UniaxialMaterialBase):
         if osi is not None:
             osi.n_mat += 1
             self._tag = osi.n_mat
-        self._parameters = [self.op_type, self._tag, self.fc, self.fy, self.es, self.fu, self.eh, self.db, self.ld, self.nb, self.depth, self.height, self.anc_lratio, self.bs_flag, self.otype]
+        self._parameters = [self.op_type, self._tag, self.fc, self.fy, self.es, self.fu, self.eh, self.db, self.ld, self.nb, self.depth, self.height]
+        if self.anc_lratio is not None:
+            self._parameters.append(self.anc_lratio)
+        self._parameters += [self.bs_flag, self.otype]
         if self.damage is not None:
             self._parameters += [self.damage, self.unit]
         if osi is None:

@@ -1,5 +1,6 @@
 import o3seespy as o3  # for testing only
 import pytest
+from tests.commands.uniaxial_material.backend import needs_openseespy_3_8
 
 
 def test_hardening():
@@ -46,7 +47,7 @@ def test_saws():
 def test_bar_slip():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.BarSlip(osi, fc=4000.0, fy=60000.0, es=29000000.0, fu=90000.0, eh=300000.0, db=1.0, ld=30.0, nb=4, depth=24.0, height=24.0, bs_flag='strong', otype='column')
-    o3.uniaxial_material.BarSlip(osi, fc=27.6, fy=414.0, es=200000.0, fu=620.0, eh=2000.0, db=25.0, ld=750.0, nb=4, depth=600.0, height=600.0, anc_lratio=0.8, bs_flag='weak', otype='beamtop', damage='damage2', unit='MPa')
+    o3.uniaxial_material.BarSlip(osi, fc=27.6, fy=414.0, es=200000.0, fu=620.0, eh=2000.0, db=25.0, ld=750.0, nb=4, depth=600.0, height=600.0, bs_flag='weak', otype='beamtop', damage='damage2', unit='MPa')
 
 
 def test_bond_sp01():
@@ -203,6 +204,7 @@ def test_hysteretic_sm():
     o3.uniaxial_material.HystereticSM(osi, pos_env=[0.01, 100.0, 0.03, 150.0], xy_order=True)
 
 
+@needs_openseespy_3_8
 def test_hysteretic_sm_options():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.HystereticSM(osi, pos_env=[100.0, 0.01, 150.0, 0.03], deg_env=[0.1], rot_y=[0.001], defo_limit_states=[0.02, 0.05], force_limit_states=[120.0, 150.0])
