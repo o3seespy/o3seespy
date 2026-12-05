@@ -1,6 +1,7 @@
 from types import SimpleNamespace
 
 import o3seespy as o3  # for testing only
+import pytest
 
 
 def test_tri31():
@@ -43,6 +44,7 @@ def test_tri_surface_load():
     o3.element.TriSurfaceLoad(osi, ele_nodes=ele_nodes, pressure=10.0, rho_h=0.0)
 
 
+@pytest.mark.skip(reason='segfaults in openseespy when created outside a PFEM model (pressureConstraint/PFEM mesh)')
 def test_mini():
     osi = o3.OpenSeesInstance(ndm=2, ndf=2)
     coords = [[0, 0], [1, 0], [0, 1]]

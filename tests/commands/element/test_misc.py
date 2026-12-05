@@ -4,6 +4,8 @@ from types import SimpleNamespace
 import o3seespy as o3  # for testing only
 import pytest
 
+from tests.commands.backend import needs_openseespy_3_8
+
 
 def _node_with_ndf(osi, coords, ndf):
     """Create a node with its own number of DOFs (o3.node.Node always uses the model ndf)."""
@@ -50,6 +52,7 @@ def test_av3d4():
     o3.element.AV3D4(osi, ele_nodes=ele_nodes, mat=mat)
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='creating PML crashes openseespy 3.8 on Windows')
 def test_pml():
     osi = o3.OpenSeesInstance(ndm=2, ndf=5)
     coords = [[10, -2], [11, -2], [11, -1], [10, -1]]
@@ -86,6 +89,7 @@ def test_pml2d5():
                       pml_thickness_y=1.0, half_width=10.0, depth=5.0, r0=1.25, big_r=1e-3, vc=60.0)
 
 
+@pytest.mark.skipif(sys.platform == 'win32', reason='creating PML2DVISCOUS crashes openseespy 3.8 on Windows')
 def test_pml2d_viscous():
     osi = o3.OpenSeesInstance(ndm=2, ndf=5)
     coords = [[10, -2], [11, -2], [11, -1], [10, -1]]
@@ -95,6 +99,7 @@ def test_pml2d_viscous():
                             rd_half_width_x=10.0, depth=5.0, alpha=0.0, beta=0.0)
 
 
+@needs_openseespy_3_8
 def test_pml3d_viscous():
     osi = o3.OpenSeesInstance(ndm=3, ndf=9)
     coords = [[10, 0, -1], [11, 0, -1], [11, 1, -1], [10, 1, -1], [10, 0, 0], [11, 0, 0], [11, 1, 0], [10, 1, 0]]
