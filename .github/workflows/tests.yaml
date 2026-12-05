@@ -49,7 +49,7 @@ jobs:
         run: python -m pytest tests --ignore=tests/wrap/ -v -rfEs
 
   opensees-backend:
-    # The uniaxial material tests on the alternative `opensees` backend
+    # The material and element tests on the alternative `opensees` backend
     # (xara), set up as ttpy-structural runs it on Windows. Tests listed in
     # tests/opensees_backend_known_failures.txt are left out.
     runs-on: windows-latest
@@ -77,4 +77,4 @@ jobs:
         shell: bash
         run: |
           deselect=$(grep -v '^#' tests/opensees_backend_known_failures.txt | tr -d '\r' | sed 's/^/--deselect=/')
-          python -m pytest tests/commands/uniaxial_material -v -rfEs $deselect
+          python -m pytest tests/commands/uniaxial_material tests/commands/nd_material tests/commands/element -v -rfEs $deselect

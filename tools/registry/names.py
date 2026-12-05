@@ -24,18 +24,21 @@ XARA = 'peer-open-source/xara'
 SOURCES = {
     'uniaxial_material': {
         'official': ['SRC/interpreter/OpenSeesUniaxialMaterialCommands.cpp'],
+        'official_map': 'uniaxialMaterialsMap',  # the file also maps backbone and degradation types
         'xara': ['SRC/runtime/commands/modeling/material/uniaxial.hpp',
                  'SRC/runtime/commands/modeling/material/uniaxial.cpp'],
         'o3_dir': 'o3seespy/command/uniaxial_material',
     },
     'nd_material': {
         'official': ['SRC/interpreter/OpenSeesNDMaterialCommands.cpp'],
+        'official_map': 'nDMaterialsMap',
         'xara': ['SRC/runtime/commands/modeling/material/material.hpp',
                  'SRC/runtime/commands/modeling/material/nDMaterial.cpp'],
         'o3_dir': 'o3seespy/command/nd_material',
     },
     'element': {
         'official': ['SRC/interpreter/OpenSeesElementCommands.cpp'],
+        'official_map': 'functionMap',
         'xara': ['SRC/runtime/commands/modeling/element.hpp',
                  'SRC/runtime/commands/modeling/element.cpp'],
         'o3_dir': 'o3seespy/command/element',
@@ -68,9 +71,10 @@ def strip_disabled(text):
     return '\n'.join(out)
 
 
-def official_names(text):
+def official_names(text, map_name):
     """name -> the C++ function that parses it (names sharing a function are aliases)."""
-    return dict(re.findall(r'make_pair\(\s*"([^"]+)",\s*&?(\w+)', text))
+    pattern = map_name + r'\.insert\(\s*(?:std::)?make_pair\(\s*"([^"]+)",\s*&?(\w+)'
+    return dict(re.findall(pattern, text))
 
 
 def xara_names(text):
@@ -99,7 +103,7 @@ def main():
     for category, src in SOURCES.items():
         official = {}
         for p in src['official']:
-            official.update(official_names(strip_disabled(fetch(OFFICIAL, p))))
+            official.update(official_names(strip_disabled(fetch(OFFICIAL, p)), src['official_map']))
         xara = set().union(*(xara_names(strip_disabled(fetch(XARA, p))) for p in src['xara']))
         o3 = o3_names(src['o3_dir'])
         result[category] = {'official': sorted(official), 'official_parser': official, 'xara': sorted(xara), 'o3': o3}

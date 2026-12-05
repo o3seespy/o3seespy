@@ -1,4 +1,4 @@
-# Uniaxial material tests that fail on the opensees (xara) backend, 0.1.31.
+# Material and element tests that fail on the opensees (xara) backend, 0.1.31.
 # The opensees-backend CI job deselects these and runs the rest, so it fails
 # only if a test that works on that backend stops working. openseespy is the
 # reference backend: these tests all pass there.
