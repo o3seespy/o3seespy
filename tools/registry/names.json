@@ -1,0 +1,3990 @@
+{
+ "element": {
+  "o3": {
+   "20NodeBrick": [
+    [
+     "N20NodeBrick",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "20_8_BrickUP": [
+    [
+     "N208BrickUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "9_4_QuadUP": [
+    [
+     "N94QuadUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "AC3D8": [
+    [
+     "AC3D8",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDAbsorbingBoundary2D": [
+    [
+     "ASDAbsorbingBoundary2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDAbsorbingBoundary3D": [
+    [
+     "ASDAbsorbingBoundary3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDEmbeddedNodeElement": [
+    [
+     "ASDEmbeddedNodeElement",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDShellQ4": [
+    [
+     "ASDShellQ4",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ASDShellT3": [
+    [
+     "ASDShellT3",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "ASI3D8": [
+    [
+     "ASI3D8",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "AV3D4": [
+    [
+     "AV3D4",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "BeamContact2D": [
+    [
+     "BeamContact2D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamContact2Dp": [
+    [
+     "BeamContact2Dp",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamContact3D": [
+    [
+     "BeamContact3D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamContact3Dp": [
+    [
+     "BeamContact3Dp",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamEndContact3D": [
+    [
+     "BeamEndContact3D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamEndContact3Dp": [
+    [
+     "BeamEndContact3Dp",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamGT": [
+    [
+     "BeamGT",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "Brick8FiberOverlay": [
+    [
+     "Brick8FiberOverlay",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "CatenaryCable": [
+    [
+     "CatenaryCable",
+     "o3seespy/command/element/cable.py"
+    ]
+   ],
+   "CorotTruss2": [
+    [
+     "CorotTruss2",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "CorotTrussSection": [
+    [
+     "CorotTrussSection",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "CoupledZeroLength": [
+    [
+     "CoupledZeroLength",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "CurvedPipe": [
+    [
+     "CurvedPipe",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "E_SFI": [
+    [
+     "ESFI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "E_SFI_MVLEM_3D": [
+    [
+     "ESFIMVLEM3D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "ElasticTimoshenkoBeam": [
+    [
+     "ElasticTimoshenkoBeam2D",
+     "o3seespy/command/element/beam_column.py"
+    ],
+    [
+     "ElasticTimoshenkoBeam3D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "ElasticTubularJoint": [
+    [
+     "ElasticTubularJoint",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "ElastomericX": [
+    [
+     "ElastomericX",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "FPBearingPTV": [
+    [
+     "FPBearingPTV",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "FSIFluidBoundaryElement2D": [
+    [
+     "FSIFluidBoundaryElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "FSIFluidElement2D": [
+    [
+     "FSIFluidElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "FSIInterfaceElement2D": [
+    [
+     "FSIInterfaceElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "FourNodeTetrahedron": [
+    [
+     "FourNodeTetrahedron",
+     "o3seespy/command/element/tetrahedron.py"
+    ]
+   ],
+   "HDR": [
+    [
+     "HDR",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "InertiaTruss": [
+    [
+     "InertiaTruss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "Inno3DPnPJoint": [
+    [
+     "Inno3DPnPJoint",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "Joint2D": [
+    [
+     "Joint2D",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "Joint3D": [
+    [
+     "Joint3D",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "KikuchiBearing": [
+    [
+     "KikuchiBearingadjustPDOutput",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "KikuchiBearingdoBalance",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "LeadRubberX": [
+    [
+     "LeadRubberX",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "LehighJoint2D": [
+    [
+     "LehighJoint2D",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "MEFI": [
+    [
+     "MEFI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "MINI": [
+    [
+     "MINI",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "MNS": [
+    [
+     "MNS",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "MVLEM": [
+    [
+     "MVLEM",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "MVLEM_3D": [
+    [
+     "MVLEM3DCoR",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "MVLEM3DThickMod",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "MVLEM3DPoisson",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "MVLEM3DDensity",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "MasonPan12": [
+    [
+     "MasonPan12",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "MasonPan3D": [
+    [
+     "MasonPan3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ModElasticBeam2d": [
+    [
+     "ModElasticBeam2D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "ModElasticBeam3d": [
+    [
+     "ModElasticBeam3D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "MultiFP2d": [
+    [
+     "MultiFP2d",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "N4BiaxialTruss": [
+    [
+     "N4BiaxialTruss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "PFEMElementBubble": [
+    [
+     "PFEMElementBubble",
+     "o3seespy/command/element/pfem.py"
+    ]
+   ],
+   "PFEMElementCompressible": [
+    [
+     "PFEMElementCompressible",
+     "o3seespy/command/element/pfem.py"
+    ]
+   ],
+   "PML": [
+    [
+     "PML",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2DVISCOUS": [
+    [
+     "PML2DViscous",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_12": [
+    [
+     "PML2D12",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_3": [
+    [
+     "PML2D3",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_5": [
+    [
+     "PML2D5",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML3DVISCOUS": [
+    [
+     "PML3DViscous",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PY_Macro2D": [
+    [
+     "PYMacro2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PileToe3D": [
+    [
+     "PileToe3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "Pipe": [
+    [
+     "Pipe",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "Quad3d": [
+    [
+     "Quad3d",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "Quad4FiberOverlay": [
+    [
+     "Quad4FiberOverlay",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "QuadBeamEmbedContact": [
+    [
+     "QuadBeamEmbedContact",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "RJWatsonEqsBearing": [
+    [
+     "RJWatsonEqsBearing2D",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "RJWatsonEqsBearing3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "RockingBC": [
+    [
+     "RockingBC",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "SFI_MVLEM": [
+    [
+     "SFIMVLEM",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "SFI_MVLEM_3D": [
+    [
+     "SFIMVLEM3DCoR",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "SFIMVLEM3DThickMod",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "SFIMVLEM3DPoisson",
+     "o3seespy/command/element/quadrilateral.py"
+    ],
+    [
+     "SFIMVLEM3DDensity",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "SSPbrick": [
+    [
+     "SSPbrick",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "SSPbrickUP": [
+    [
+     "SSPbrickUP",
+     "o3seespy/command/element/other_up.py"
+    ]
+   ],
+   "SSPquad": [
+    [
+     "SSPquad",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "SSPquadUP": [
+    [
+     "SSPquadUP",
+     "o3seespy/command/element/other_up.py"
+    ]
+   ],
+   "ShellDKGQ": [
+    [
+     "ShellDKGQ",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellDKGT": [
+    [
+     "ShellDKGT",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellMITC4": [
+    [
+     "ShellMITC4",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellMITC4Thermal": [
+    [
+     "ShellMITC4Thermal",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNL": [
+    [
+     "ShellNL",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNLDKGQ": [
+    [
+     "ShellNLDKGQ",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNLDKGQThermal": [
+    [
+     "ShellNLDKGQThermal",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNLDKGT": [
+    [
+     "ShellNLDKGT",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNLDKGTThermal": [
+    [
+     "ShellNLDKGTThermal",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "SimpleContact2D": [
+    [
+     "SimpleContact2D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "SimpleContact3D": [
+    [
+     "SimpleContact3D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "SurfaceLoad": [
+    [
+     "SurfaceLoad",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "TFP": [
+    [
+     "TFP",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "TPB1D": [
+    [
+     "TPB1D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "TenNodeTetrahedron": [
+    [
+     "TenNodeTetrahedron",
+     "o3seespy/command/element/tetrahedron.py"
+    ]
+   ],
+   "Tri31": [
+    [
+     "Tri31",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "TriSurfaceLoad": [
+    [
+     "TriSurfaceLoad",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "TripleFrictionPendulum": [
+    [
+     "TripleFrictionPendulum",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "TripleFrictionPendulumX": [
+    [
+     "TripleFrictionPendulumX",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "Truss": [
+    [
+     "Truss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "Truss2": [
+    [
+     "Truss2",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "TrussSection": [
+    [
+     "TrussSection",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "VS3D4": [
+    [
+     "VS3D4",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "YamamotoBiaxialHDR": [
+    [
+     "YamamotoBiaxialHDRcoRS",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "actuator": [
+    [
+     "Actuator",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "adapter": [
+    [
+     "Adapter",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "bbarBrick": [
+    [
+     "BbarBrick",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "bbarBrickUP": [
+    [
+     "BbarBrickUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "bbarBrickWithSensitivity": [
+    [
+     "BbarBrickWithSensitivity",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "bbarQuad": [
+    [
+     "BbarQuad",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "bbarQuadUP": [
+    [
+     "BbarQuadUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "beamColumnJoint": [
+    [
+     "BeamColumnJoint",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "beamWithHinges": [
+    [
+     "BeamWithHinges",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "brickUP": [
+    [
+     "BrickUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "componentElement": [
+    [
+     "ComponentElement",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "corotActuator": [
+    [
+     "CorotActuator",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "corotTruss": [
+    [
+     "CorotTruss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "dispBeamColumn": [
+    [
+     "DispBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumn3dID": [
+    [
+     "DispBeamColumn3dID",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnAsym": [
+    [
+     "DispBeamColumnAsym",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnInt": [
+    [
+     "DispBeamColumnInt",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnNL": [
+    [
+     "DispBeamColumnNL",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnThermal": [
+    [
+     "DispBeamColumnThermal",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnWarping": [
+    [
+     "DispBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnWithSensitivity": [
+    [
+     "DispBeamColumnWithSensitivity",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elastic2dGNL": [
+    [
+     "Elastic2dGNL",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticBeamColumn": [
+    [
+     "ElasticBeamColumn2D",
+     "o3seespy/command/element/beam_column.py"
+    ],
+    [
+     "ElasticBeamColumn3D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticBeamColumnWarping": [
+    [
+     "ElasticBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticForceBeamColumn": [
+    [
+     "ElasticForceBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticForceBeamColumnWarping": [
+    [
+     "ElasticForceBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elastomericBearingBoucWen": [
+    [
+     "ElastomericBearingBoucWen2D",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "ElastomericBearingBoucWen3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "elastomericBearingBoucWenMod": [
+    [
+     "ElastomericBearingBoucWenMod",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "elastomericBearingPlasticity": [
+    [
+     "ElastomericBearingPlasticity2D",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "ElastomericBearingPlasticity3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "elastomericBearingUFRP": [
+    [
+     "ElastomericBearingUFRP",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "enhancedQuad": [
+    [
+     "EnhancedQuad",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "fTruss": [
+    [
+     "FTruss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "flatSliderBearing": [
+    [
+     "FlatSliderBearing2D",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "FlatSliderBearing3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "forceBeamColumn": [
+    [
+     "ForceBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnCBDI": [
+    [
+     "ForceBeamColumnCBDI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnCSBDI": [
+    [
+     "ForceBeamColumnCSBDI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnThermal": [
+    [
+     "ForceBeamColumnThermal",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnWarping": [
+    [
+     "ForceBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "genericClient": [
+    [
+     "GenericClient",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "genericCopy": [
+    [
+     "GenericCopy",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "gradientInelasticBeamColumn": [
+    [
+     "GradientInelasticBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS01": [
+    [
+     "Inelastic2dYS01",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS02": [
+    [
+     "Inelastic2dYS02",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS03": [
+    [
+     "Inelastic2dYS03",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inerter": [
+    [
+     "Inerter",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "linearElasticSpring": [
+    [
+     "LinearElasticSpring",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "mixedBeamColumn": [
+    [
+     "MixedBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "mixedBeamColumnAsym": [
+    [
+     "MixedBeamColumnAsym",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "multipleShearSpring": [
+    [
+     "MultipleShearSpring",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "nineNodeQuad": [
+    [
+     "NineNodeQuad",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "nonlinearBeamColumn": [
+    [
+     "NonlinearBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "quad": [
+    [
+     "Quad",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "quad8n": [
+    [
+     "Quad8n",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "quad9n": [
+    [
+     "Quad9n",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "quadUP": [
+    [
+     "QuadUP",
+     "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "quadWithSensitivity": [
+    [
+     "QuadWithSensitivity",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "singleFPBearing": [
+    [
+     "SingleFPBearing2D",
+     "o3seespy/command/element/bearing.py"
+    ],
+    [
+     "SingleFPBearing3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "stdBrick": [
+    [
+     "StdBrick",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
+   "timoshenkoBeamColumn": [
+    [
+     "TimoshenkoBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "tri6n": [
+    [
+     "Tri6n",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "twoNodeLink": [
+    [
+     "TwoNodeLink",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "twoNodeLinkSection": [
+    [
+     "TwoNodeLinkSection",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "zeroLength": [
+    [
+     "ZeroLength",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthContact2D": [
+    [
+     "ZeroLengthContact2Dnormal",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthContact3D": [
+    [
+     "ZeroLengthContact3D",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthContactASDimplex": [
+    [
+     "ZeroLengthContactASDimplex",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthContactNTS2D": [
+    [
+     "ZeroLengthContactNTS2D",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthImpact3D": [
+    [
+     "ZeroLengthImpact3D",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthInterface2D": [
+    [
+     "ZeroLengthInterface2Ddof",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthND": [
+    [
+     "ZeroLengthND",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthRocking": [
+    [
+     "ZeroLengthRocking",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthSection": [
+    [
+     "ZeroLengthSection",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ]
+  },
+  "official": [
+   "20NodeBrick",
+   "20_8_BrickUP",
+   "9_4_QuadUP",
+   "AC3D8",
+   "ASDAbsorbingBoundary2D",
+   "ASDAbsorbingBoundary3D",
+   "ASDEmbeddedNodeElement",
+   "ASDShellQ4",
+   "ASDShellT3",
+   "ASI3D8",
+   "AV3D4",
+   "BeamContact2D",
+   "BeamContact2Dp",
+   "BeamContact2d",
+   "BeamContact2dp",
+   "BeamContact3D",
+   "BeamContact3Dp",
+   "BeamContact3d",
+   "BeamContact3dp",
+   "BeamEndContact3D",
+   "BeamEndContact3Dp",
+   "BeamEndContact3d",
+   "BeamEndContact3dp",
+   "BeamGT",
+   "Brick8FiberOverlay",
+   "CatenaryCable",
+   "CorotTruss",
+   "CorotTruss2",
+   "CorotTrussSection",
+   "CoupledZeroLength",
+   "CurvedPipe",
+   "E_SFI",
+   "E_SFI_MVLEM",
+   "E_SFI_MVLEM_3D",
+   "ElasticTimoshenkoBeam",
+   "ElasticTubularJoint",
+   "ElastomericX",
+   "FPBearingPTV",
+   "FSIFluidBoundaryElement2D",
+   "FSIFluidElement2D",
+   "FSIInterfaceElement2D",
+   "FourNodeTetrahedron",
+   "HDR",
+   "InertiaTruss",
+   "Inno3DPnPJoint",
+   "Joint2D",
+   "Joint2d",
+   "Joint3D",
+   "Joint3d",
+   "KikuchiBearing",
+   "LeadRubberX",
+   "LehighJoint2D",
+   "LehighJoint2d",
+   "MEFI",
+   "MEFI_3D",
+   "MINI",
+   "MNS",
+   "MSS",
+   "MVLEM",
+   "MVLEM_3D",
+   "MasonPan12",
+   "MasonPan3D",
+   "ModElasticBeam",
+   "ModElasticBeam2d",
+   "ModElasticBeam3d",
+   "MultiFP2d",
+   "N4BiaxialTruss",
+   "PFEMElementBubble",
+   "PFEMElementCompressible",
+   "PML",
+   "PML2DVISCOUS",
+   "PML2D_12",
+   "PML2D_3",
+   "PML2D_5",
+   "PML3DVISCOUS",
+   "PY_Macro2D",
+   "PileToe3D",
+   "PileToe3d",
+   "Pipe",
+   "Quad3d",
+   "Quad4FiberOverlay",
+   "QuadBeamEmbedContact",
+   "RJWatsonEqsBearing",
+   "RockingBC",
+   "SFI_MVLEM",
+   "SFI_MVLEM_3D",
+   "SSPBrick",
+   "SSPBrickUP",
+   "SSPQuad",
+   "SSPQuadUP",
+   "SSPbrick",
+   "SSPbrickUP",
+   "SSPquad",
+   "SSPquadUP",
+   "Shell",
+   "ShellDKGQ",
+   "ShellDKGT",
+   "ShellMITC4",
+   "ShellMITC4Thermal",
+   "ShellMITC9",
+   "ShellNL",
+   "ShellNLDKGQ",
+   "ShellNLDKGQThermal",
+   "ShellNLDKGT",
+   "ShellNLDKGTThermal",
+   "SimpleContact2D",
+   "SimpleContact2d",
+   "SimpleContact3D",
+   "SimpleContact3d",
+   "SurfaceLoad",
+   "TFP",
+   "TFPbearing",
+   "TPB1D",
+   "TenNodeTetrahedron",
+   "TenNodeTetrahedronStd",
+   "Tri31",
+   "TriSurfaceLoad",
+   "TripleFrictionPendulum",
+   "TripleFrictionPendulumX",
+   "Truss",
+   "Truss2",
+   "TrussSection",
+   "VS3D4",
+   "YamamotoBiaxialHDR",
+   "ZeroLengthCoupled",
+   "actuator",
+   "adapter",
+   "bbarBrick",
+   "bbarBrickUP",
+   "bbarBrickWithSensitivity",
+   "bbarQuad",
+   "bbarQuadUP",
+   "beamColumnJoint",
+   "beamWithHinges",
+   "brickUP",
+   "componentElement",
+   "componentElement2d",
+   "corotActuator",
+   "corotTruss",
+   "corotTrussSection",
+   "dispBeamColumn",
+   "dispBeamColumn3dID",
+   "dispBeamColumnAsym",
+   "dispBeamColumnInt",
+   "dispBeamColumnNL",
+   "dispBeamColumnThermal",
+   "dispBeamColumnWarping",
+   "dispBeamColumnWithSensitivity",
+   "elastic2dGNL",
+   "elasticBeamColumn",
+   "elasticBeamColumnWarping",
+   "elasticForceBeamColumn",
+   "elasticForceBeamColumnWarping",
+   "elasticTimoshenkoBeam",
+   "elasticTubularJoint",
+   "elastomericBearing",
+   "elastomericBearingBoucWen",
+   "elastomericBearingBoucWenMod",
+   "elastomericBearingPlasticity",
+   "elastomericBearingUFRP",
+   "element2dGNL",
+   "enhancedQuad",
+   "fTruss",
+   "flatSliderBearing",
+   "forceBeamColumn",
+   "forceBeamColumnCBDI",
+   "forceBeamColumnCSBDI",
+   "forceBeamColumnThermal",
+   "forceBeamColumnWarping",
+   "genericClient",
+   "genericCopy",
+   "gradientInelasticBeamColumn",
+   "inelastic2dYS01",
+   "inelastic2dYS02",
+   "inelastic2dYS03",
+   "inerter",
+   "inno3dpnpjoint",
+   "linearElasticSpring",
+   "mixedBeamColumn",
+   "mixedBeamColumnAsym",
+   "mixedQuad",
+   "modElasticBeam",
+   "modElasticBeam2d",
+   "modElasticBeam3d",
+   "multipleNormalSpring",
+   "multipleShearSpring",
+   "nineNodeMixedQuad",
+   "nineNodeQuad",
+   "nonlinearBeamColumn",
+   "pipe",
+   "pyMacro2D",
+   "quad",
+   "quad3d",
+   "quad8n",
+   "quad9n",
+   "quadUP",
+   "quadWithSensitivity",
+   "shell",
+   "shellDKGQ",
+   "shellDKGT",
+   "shellMITC4",
+   "shellMITC4Thermal",
+   "shellMITC9",
+   "shellNL",
+   "shellNLDKGQ",
+   "shellNLDKGQThermal",
+   "shellNLDKGT",
+   "shellNLDKGTThermal",
+   "singleFPBearing",
+   "stdBrick",
+   "stdQuad",
+   "timoshenkoBeamColumn",
+   "tri31",
+   "tri6n",
+   "truss",
+   "trussSection",
+   "twoNodeLink",
+   "twoNodeLinkSection",
+   "zeroLength",
+   "zeroLengthContact2D",
+   "zeroLengthContact3D",
+   "zeroLengthContactASDimplex",
+   "zeroLengthContactNTS2D",
+   "zeroLengthImpact3D",
+   "zeroLengthInterface2D",
+   "zeroLengthND",
+   "zeroLengthRocking",
+   "zeroLengthSection"
+  ],
+  "official_parser": {
+   "20NodeBrick": "OPS_Twenty_Node_Brick",
+   "20_8_BrickUP": "OPS_TwentyEightNodeBrickUP",
+   "9_4_QuadUP": "OPS_NineFourNodeQuadUP",
+   "AC3D8": "OPS_AC3D8HexWithSensitivity",
+   "ASDAbsorbingBoundary2D": "OPS_ASDAbsorbingBoundary2D",
+   "ASDAbsorbingBoundary3D": "OPS_ASDAbsorbingBoundary3D",
+   "ASDEmbeddedNodeElement": "OPS_ASDEmbeddedNodeElement",
+   "ASDShellQ4": "OPS_ASDShellQ4",
+   "ASDShellT3": "OPS_ASDShellT3",
+   "ASI3D8": "OPS_ASI3D8QuadWithSensitivity",
+   "AV3D4": "OPS_AV3D4QuadWithSensitivity",
+   "BeamContact2D": "OPS_BeamContact2D",
+   "BeamContact2Dp": "OPS_BeamContact2Dp",
+   "BeamContact2d": "OPS_BeamContact2D",
+   "BeamContact2dp": "OPS_BeamContact2Dp",
+   "BeamContact3D": "OPS_BeamContact3D",
+   "BeamContact3Dp": "OPS_BeamContact3Dp",
+   "BeamContact3d": "OPS_BeamContact3D",
+   "BeamContact3dp": "OPS_BeamContact3Dp",
+   "BeamEndContact3D": "OPS_BeamEndContact3D",
+   "BeamEndContact3Dp": "OPS_BeamEndContact3Dp",
+   "BeamEndContact3d": "OPS_BeamEndContact3D",
+   "BeamEndContact3dp": "OPS_BeamEndContact3Dp",
+   "BeamGT": "OPS_BeamGT",
+   "Brick8FiberOverlay": "OPS_Brick8FiberOverlay",
+   "CatenaryCable": "OPS_CatenaryCableElement",
+   "CorotTruss": "OPS_CorotTrussElement",
+   "CorotTruss2": "OPS_CorotTruss2",
+   "CorotTrussSection": "OPS_CorotTrussSectionElement",
+   "CoupledZeroLength": "OPS_CoupledZeroLength",
+   "CurvedPipe": "OPS_CurvedPipeElement",
+   "E_SFI": "OPS_E_SFI_MVLEM2d3d",
+   "E_SFI_MVLEM": "OPS_E_SFI_MVLEM2d3d",
+   "E_SFI_MVLEM_3D": "OPS_E_SFI_MVLEM2d3d",
+   "ElasticTimoshenkoBeam": "OPS_ElasticTimoshenkoBeam",
+   "ElasticTubularJoint": "OPS_ElasticTubularJoint",
+   "ElastomericX": "OPS_ElastomericX",
+   "FPBearingPTV": "OPS_FPBearingPTV",
+   "FSIFluidBoundaryElement2D": "OPS_FSIFluidBoundaryElement2D",
+   "FSIFluidElement2D": "OPS_FSIFluidElement2D",
+   "FSIInterfaceElement2D": "OPS_FSIInterfaceElement2D",
+   "FourNodeTetrahedron": "OPS_FourNodeTetrahedron",
+   "HDR": "OPS_HDR",
+   "InertiaTruss": "OPS_InertiaTrussElement",
+   "Inno3DPnPJoint": "OPS_Inno3DPnPJoint",
+   "Joint2D": "OPS_Joint2D",
+   "Joint2d": "OPS_Joint2D",
+   "Joint3D": "OPS_Joint3D",
+   "Joint3d": "OPS_Joint3D",
+   "KikuchiBearing": "OPS_KikuchiBearing",
+   "LeadRubberX": "OPS_LeadRubberX",
+   "LehighJoint2D": "OPS_LehighJoint2d",
+   "LehighJoint2d": "OPS_LehighJoint2d",
+   "MEFI": "OPS_MEFI",
+   "MEFI_3D": "OPS_MEFI",
+   "MINI": "OPS_PFEMElementmini",
+   "MNS": "OPS_MultipleNormalSpring",
+   "MSS": "OPS_MultipleShearSpring",
+   "MVLEM": "OPS_MVLEM2d3d",
+   "MVLEM_3D": "OPS_MVLEM2d3d",
+   "MasonPan12": "OPS_MasonPan12",
+   "MasonPan3D": "OPS_MasonPan3D",
+   "ModElasticBeam": "OPS_ModElasticBeam",
+   "ModElasticBeam2d": "OPS_ModElasticBeam2d",
+   "ModElasticBeam3d": "OPS_ModElasticBeam3d",
+   "MultiFP2d": "OPS_MultiFP2d",
+   "N4BiaxialTruss": "OPS_N4BiaxialTruss",
+   "PFEMElementBubble": "OPS_PFEMElementBubble",
+   "PFEMElementCompressible": "OPS_PFEMElementCompressible",
+   "PML": "OPS_PML",
+   "PML2DVISCOUS": "OPS_PML2DVISCOUS",
+   "PML2D_12": "OPS_PML2D_12",
+   "PML2D_3": "OPS_PML2D_3",
+   "PML2D_5": "OPS_PML2D_5",
+   "PML3DVISCOUS": "OPS_PML3DVISCOUS",
+   "PY_Macro2D": "OPS_PY_Macro2D",
+   "PileToe3D": "OPS_PileToe3D",
+   "PileToe3d": "OPS_PileToe3D",
+   "Pipe": "OPS_PipeElement",
+   "Quad3d": "OPS_FourNodeQuad3d",
+   "Quad4FiberOverlay": "OPS_Quad4FiberOverlay",
+   "QuadBeamEmbedContact": "OPS_QuadBeamEmbedContact",
+   "RJWatsonEqsBearing": "OPS_RJWatsonEqsBearing",
+   "RockingBC": "OPS_RockingBC",
+   "SFI_MVLEM": "OPS_SFI_MVLEM2d3d",
+   "SFI_MVLEM_3D": "OPS_SFI_MVLEM2d3d",
+   "SSPBrick": "OPS_SSPbrick",
+   "SSPBrickUP": "OPS_SSPbrickUP",
+   "SSPQuad": "OPS_SSPquad",
+   "SSPQuadUP": "OPS_SSPquadUP",
+   "SSPbrick": "OPS_SSPbrick",
+   "SSPbrickUP": "OPS_SSPbrickUP",
+   "SSPquad": "OPS_SSPquad",
+   "SSPquadUP": "OPS_SSPquadUP",
+   "Shell": "OPS_ShellMITC4",
+   "ShellDKGQ": "OPS_ShellDKGQ",
+   "ShellDKGT": "OPS_ShellDKGT",
+   "ShellMITC4": "OPS_ShellMITC4",
+   "ShellMITC4Thermal": "OPS_ShellMITC4Thermal",
+   "ShellMITC9": "OPS_ShellMITC9",
+   "ShellNL": "OPS_ShellMITC9",
+   "ShellNLDKGQ": "OPS_ShellNLDKGQ",
+   "ShellNLDKGQThermal": "OPS_ShellNLDKGQThermal",
+   "ShellNLDKGT": "OPS_ShellNLDKGT",
+   "ShellNLDKGTThermal": "OPS_ShellNLDKGTThermal",
+   "SimpleContact2D": "OPS_SimpleContact2D",
+   "SimpleContact2d": "OPS_SimpleContact2D",
+   "SimpleContact3D": "OPS_SimpleContact3D",
+   "SimpleContact3d": "OPS_SimpleContact3D",
+   "SurfaceLoad": "OPS_SurfaceLoad",
+   "TFP": "OPS_TFP_Bearing",
+   "TFPbearing": "OPS_TFP_Bearing",
+   "TPB1D": "OPS_TPB1D",
+   "TenNodeTetrahedron": "OPS_TenNodeTetrahedron",
+   "TenNodeTetrahedronStd": "OPS_TenNodeTetrahedronStd",
+   "Tri31": "OPS_Tri31NoInfo",
+   "TriSurfaceLoad": "OPS_TriSurfaceLoad",
+   "TripleFrictionPendulum": "OPS_TripleFrictionPendulum",
+   "TripleFrictionPendulumX": "OPS_TripleFrictionPendulumX",
+   "Truss": "OPS_TrussElement",
+   "Truss2": "OPS_Truss2",
+   "TrussSection": "OPS_TrussSectionElement",
+   "VS3D4": "OPS_VS3D4QuadWithSensitivity",
+   "YamamotoBiaxialHDR": "OPS_YamamotoBiaxialHDR",
+   "ZeroLengthCoupled": "OPS_CoupledZeroLength",
+   "actuator": "OPS_Actuator",
+   "adapter": "OPS_Adapter",
+   "bbarBrick": "OPS_BbarBrick",
+   "bbarBrickUP": "OPS_BBarBrickUP",
+   "bbarBrickWithSensitivity": "OPS_BbarBrickWithSensitivity",
+   "bbarQuad": "OPS_ConstantPressureVolumeQuad",
+   "bbarQuadUP": "OPS_BBarFourNodeQuadUP",
+   "beamColumnJoint": "OPS_BeamColumnJoint",
+   "beamWithHinges": "OPS_BeamWithHinges",
+   "brickUP": "OPS_BrickUP",
+   "componentElement": "OPS_ComponentElement",
+   "componentElement2d": "OPS_ComponentElement",
+   "corotActuator": "OPS_ActuatorCorot",
+   "corotTruss": "OPS_CorotTrussElement",
+   "corotTrussSection": "OPS_CorotTrussSectionElement",
+   "dispBeamColumn": "OPS_DispBeamColumn",
+   "dispBeamColumn3dID": "OPS_DispBeamColumn3dID",
+   "dispBeamColumnAsym": "OPS_DispBeamColumnAsym3d",
+   "dispBeamColumnInt": "OPS_DispBeamColumn2dInt",
+   "dispBeamColumnNL": "OPS_DispBeamColumnNL",
+   "dispBeamColumnThermal": "OPS_DispBeamColumnThermal",
+   "dispBeamColumnWarping": "OPS_DispBeamColumnWarping3d",
+   "dispBeamColumnWithSensitivity": "OPS_DispBeamColumnWithSensitivity",
+   "elastic2dGNL": "OPS_Elastic2DGNL",
+   "elasticBeamColumn": "OPS_ElasticBeam",
+   "elasticBeamColumnWarping": "OPS_ElasticBeamWarping3d",
+   "elasticForceBeamColumn": "OPS_ElasticForceBeamColumn",
+   "elasticForceBeamColumnWarping": "OPS_ElasticForceBeamColumnWarping2d",
+   "elasticTimoshenkoBeam": "OPS_ElasticTimoshenkoBeam",
+   "elasticTubularJoint": "OPS_ElasticTubularJoint",
+   "elastomericBearing": "OPS_ElastomericBearingPlasticity",
+   "elastomericBearingBoucWen": "OPS_ElastomericBearingBoucWen",
+   "elastomericBearingBoucWenMod": "OPS_ElastomericBearingBoucWenMod3d",
+   "elastomericBearingPlasticity": "OPS_ElastomericBearingPlasticity",
+   "elastomericBearingUFRP": "OPS_ElastomericBearingUFRP",
+   "element2dGNL": "OPS_Elastic2DGNL",
+   "enhancedQuad": "OPS_EnhancedQuad",
+   "fTruss": "OPS_fElmt02",
+   "flatSliderBearing": "OPS_FlatSliderBearing",
+   "forceBeamColumn": "OPS_ForceBeamColumn",
+   "forceBeamColumnCBDI": "OPS_ForceBeamColumnCBDI",
+   "forceBeamColumnCSBDI": "OPS_ForceBeamColumnCSBDI",
+   "forceBeamColumnThermal": "OPS_ForceBeamColumnThermal",
+   "forceBeamColumnWarping": "OPS_ForceBeamColumnWarping2d",
+   "genericClient": "OPS_GenericClient",
+   "genericCopy": "OPS_GenericCopy",
+   "gradientInelasticBeamColumn": "OPS_GradientInelasticBeamColumn",
+   "inelastic2dYS01": "OPS_Inelastic2DYS01",
+   "inelastic2dYS02": "OPS_Inelastic2DYS02",
+   "inelastic2dYS03": "OPS_Inelastic2DYS03",
+   "inerter": "OPS_Inerter",
+   "inno3dpnpjoint": "OPS_Inno3DPnPJoint",
+   "linearElasticSpring": "OPS_LinearElasticSpring",
+   "mixedBeamColumn": "OPS_MixedBeamColumn",
+   "mixedBeamColumnAsym": "OPS_MixedBeamColumnAsym3d",
+   "mixedQuad": "OPS_ConstantPressureVolumeQuad",
+   "modElasticBeam": "OPS_ModElasticBeam",
+   "modElasticBeam2d": "OPS_ModElasticBeam2d",
+   "modElasticBeam3d": "OPS_ModElasticBeam3d",
+   "multipleNormalSpring": "OPS_MultipleNormalSpring",
+   "multipleShearSpring": "OPS_MultipleShearSpring",
+   "nineNodeMixedQuad": "OPS_NineNodeMixedQuad",
+   "nineNodeQuad": "OPS_NineNodeMixedQuad",
+   "nonlinearBeamColumn": "OPS_NonlinearBeamColumn",
+   "pipe": "OPS_PipeElement",
+   "pyMacro2D": "OPS_PY_Macro2D",
+   "quad": "OPS_FourNodeQuad",
+   "quad3d": "OPS_FourNodeQuad3d",
+   "quad8n": "OPS_EightNodeQuad",
+   "quad9n": "OPS_NineNodeQuad",
+   "quadUP": "OPS_FourNodeQuadUP",
+   "quadWithSensitivity": "OPS_FourNodeQuadWithSensitivity",
+   "shell": "OPS_ShellMITC4",
+   "shellDKGQ": "OPS_ShellDKGQ",
+   "shellDKGT": "OPS_ShellDKGT",
+   "shellMITC4": "OPS_ShellMITC4",
+   "shellMITC4Thermal": "OPS_ShellMITC4Thermal",
+   "shellMITC9": "OPS_ShellMITC9",
+   "shellNL": "OPS_ShellMITC9",
+   "shellNLDKGQ": "OPS_ShellNLDKGQ",
+   "shellNLDKGQThermal": "OPS_ShellNLDKGQThermal",
+   "shellNLDKGT": "OPS_ShellNLDKGT",
+   "shellNLDKGTThermal": "OPS_ShellNLDKGTThermal",
+   "singleFPBearing": "OPS_SingleFPBearing",
+   "stdBrick": "OPS_Brick",
+   "stdQuad": "OPS_FourNodeQuad",
+   "timoshenkoBeamColumn": "OPS_TimoshenkoBeamColumn",
+   "tri31": "OPS_Tri31NoInfo",
+   "tri6n": "OPS_SixNodeTri",
+   "truss": "OPS_TrussElement",
+   "trussSection": "OPS_TrussSectionElement",
+   "twoNodeLink": "OPS_TwoNodeLink",
+   "twoNodeLinkSection": "OPS_TwoNodeLinkSection",
+   "zeroLength": "OPS_ZeroLength",
+   "zeroLengthContact2D": "OPS_ZeroLengthContact2D",
+   "zeroLengthContact3D": "OPS_ZeroLengthContact3D",
+   "zeroLengthContactASDimplex": "OPS_ZeroLengthContactASDimplex",
+   "zeroLengthContactNTS2D": "OPS_ZeroLengthContactNTS2D",
+   "zeroLengthImpact3D": "OPS_ZeroLengthImpact3D",
+   "zeroLengthInterface2D": "OPS_ZeroLengthInterface2D",
+   "zeroLengthND": "OPS_ZeroLengthND",
+   "zeroLengthRocking": "OPS_ZeroLengthRocking",
+   "zeroLengthSection": "OPS_ZeroLengthSection"
+  },
+  "xara": [
+   "20NodeBrick",
+   "20_8_BrickUP",
+   "9_4_QuadUP",
+   "AC3D8",
+   "ASDAbsorbingBoundary2D",
+   "ASDAbsorbingBoundary3D",
+   "ASDEmbeddedNodeElement",
+   "ASDShellQ4",
+   "ASDShellT3",
+   "ASI3D8",
+   "AV3D4",
+   "AxEqDispBeamColumn2d",
+   "BeamColumnJoint",
+   "BeamGT",
+   "BeamWithHinges",
+   "Brick",
+   "Brick02",
+   "BrickUP",
+   "CST",
+   "CatenaryCable",
+   "CorotTruss",
+   "CorotTruss2",
+   "CorotTrussSection",
+   "CosseratFrame",
+   "CosseratFrame01",
+   "CosseratFrame02",
+   "CubicFrame",
+   "DispBeamColumn",
+   "DispBeamColumnAsym",
+   "DispBeamColumnNL",
+   "DispBeamColumnThermal",
+   "DispBeamColumnWithSensitivity",
+   "DisplFrame",
+   "EQSBearing",
+   "E_SFI",
+   "E_SFI_MVLEM_3D",
+   "ElasticForceBeamColumn",
+   "ElasticForceBeamColumnWarping",
+   "ElasticFrame",
+   "ElasticTubularJoint",
+   "ElastomericBearingBoucWenMod",
+   "ElastomericX",
+   "EulerFrame",
+   "ExactFrame",
+   "ExactFrame02",
+   "ExactTruss",
+   "FPBearingPTV",
+   "FSIFluidBoundaryElement2D",
+   "FSIFluidElement2D",
+   "FSIInterfaceElement2D",
+   "FlatSliderBearing",
+   "FluidInterface",
+   "ForceBeamColumn",
+   "ForceBeamColumnCBDI",
+   "ForceBeamColumnCSBDI",
+   "ForceBeamColumnThermal",
+   "ForceBeamColumnWarping",
+   "ForceDeltaFrame",
+   "ForceFrame",
+   "FourNodeTetrahedron",
+   "H20",
+   "H8",
+   "H8E12",
+   "HDR",
+   "HeterosisPlate",
+   "Inerter",
+   "InertiaTruss",
+   "Inno3DPnPJoint",
+   "Joint2D",
+   "Joint3D",
+   "KikuchiBearing",
+   "LagrangeQuad",
+   "LeadRubberX",
+   "LehighJoint2D",
+   "LinearElasticSpring",
+   "Link",
+   "LysmerTriangle",
+   "MEFI",
+   "MVLEM",
+   "MVLEM_3D",
+   "MasonPan12",
+   "MasonPan3D",
+   "MixedFrame",
+   "ModElasticBeam2d",
+   "ModElasticBeam3d",
+   "N4BiaxialTruss",
+   "PlateQ4/E5",
+   "PlateQ4/F",
+   "PlateQ4/L01",
+   "PlateQ4/L02",
+   "PlateQ4/P0",
+   "PlateQ4/S",
+   "PlateQ4/U",
+   "PrismFrame",
+   "Q1/P0",
+   "Q4",
+   "Q8",
+   "Q9",
+   "RJWatsonBearing",
+   "RJWatsonEqsBearing",
+   "RockingBC",
+   "Rosenbrock",
+   "SFI_MVLEM",
+   "SFI_MVLEM_3D",
+   "SFPBearing",
+   "SPFBearing",
+   "SSPbrick",
+   "SSPquad",
+   "SSPquadUP",
+   "ShearFrame",
+   "ShellANDeS",
+   "ShellDKGQ",
+   "ShellDKGT",
+   "ShellMITC4",
+   "ShellMITC4Thermal",
+   "ShellMITC9",
+   "ShellNLDKGQ",
+   "ShellNLDKGQThermal",
+   "ShellNLDKGT",
+   "ShellQ4/ASD",
+   "ShellQ4/E5",
+   "ShellQ4/F",
+   "ShellQ4/T01",
+   "ShellQ4/T02",
+   "SingleFPBearing",
+   "SinglePFBearing",
+   "SurfaceLoad",
+   "T10",
+   "T3",
+   "T4",
+   "T6",
+   "TPB1D",
+   "TenNodeTetrahedron",
+   "ThickShell01",
+   "ThickShell02",
+   "ThickShell03",
+   "ThickShell04",
+   "ThickShell05",
+   "TimoshenkoBeamColumn",
+   "TriSurfaceLoad",
+   "TripleFrictionPendulum",
+   "TripleFrictionPendulumX",
+   "Truss",
+   "Truss2",
+   "TrussSection",
+   "VS3D4",
+   "WheelRail",
+   "YamamotoBiaxialHDR",
+   "ZeroLengthContactASDimplex",
+   "ZeroLengthVG_HG",
+   "actuator",
+   "adapter",
+   "bbarBrick",
+   "bbarBrickUP",
+   "bbarBrickWithSensitivity",
+   "bbarQuad",
+   "bbarQuadUP",
+   "componentElement2d",
+   "componentElement3d",
+   "corotActuator",
+   "dispBeamColumnInt",
+   "elasticBeam",
+   "elasticBeamColumn",
+   "enhancedQuad",
+   "gradientInelasticBeamColumn",
+   "mixedQuad",
+   "nineNodeMixedQuad",
+   "nineNodeQuad",
+   "nonlinearBeamColumn",
+   "quad",
+   "quad3d",
+   "quad8n",
+   "quad9n",
+   "quadUP",
+   "quadWithSensitivity",
+   "stdBrick",
+   "stdQuad",
+   "tri31",
+   "tri6n",
+   "twoNodeLink",
+   "twoNodeLinkSection",
+   "zeroLength",
+   "zeroLengthContact2D",
+   "zeroLengthContact3D",
+   "zeroLengthContactNTS2D",
+   "zeroLengthImpact3D",
+   "zeroLengthInterface2D",
+   "zeroLengthND",
+   "zeroLengthRocking",
+   "zeroLengthSection"
+  ]
+ },
+ "nd_material": {
+  "o3": {
+   "3DJ2": [
+    [
+     "J23D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ASDConcrete3D": [
+    [
+     "ASDConcrete3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "AcousticMedium": [
+    [
+     "AcousticMedium",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "BeamFiber": [
+    [
+     "BeamFiber",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "BeamFiber2d": [
+    [
+     "BeamFiber2d",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "BeamFiber2dPS": [
+    [
+     "BeamFiber2dPS",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "BoundingCamClay": [
+    [
+     "BoundingCamClay",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "CapPlasticity": [
+    [
+     "CapPlasticity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ConcreteMcftNonlinear5": [
+    [
+     "ConcreteMcftNonlinear5",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ConcreteMcftNonlinear7": [
+    [
+     "ConcreteMcftNonlinear7",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ConcreteS": [
+    [
+     "ConcreteS",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ContactMaterial2D": [
+    [
+     "ContactMaterial2D",
+     "o3seespy/command/nd_material/contact.py"
+    ]
+   ],
+   "ContactMaterial3D": [
+    [
+     "ContactMaterial3D",
+     "o3seespy/command/nd_material/contact.py"
+    ]
+   ],
+   "CycLiqCP": [
+    [
+     "CycLiqCP",
+     "o3seespy/command/nd_material/tsinghua_sand.py"
+    ]
+   ],
+   "CycLiqCPSP": [
+    [
+     "CycLiqCPSP",
+     "o3seespy/command/nd_material/tsinghua_sand.py"
+    ]
+   ],
+   "Damage2p": [
+    [
+     "Damage2p",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "DruckerPrager": [
+    [
+     "DruckerPrager",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticIsotropic": [
+    [
+     "ElasticIsotropic",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticIsotropic3D": [
+    [
+     "ElasticIsotropic3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticIsotropic3DThermal": [
+    [
+     "ElasticIsotropic3DThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "ElasticOrthotropic": [
+    [
+     "ElasticOrthotropic",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticOrthotropicPlaneStress": [
+    [
+     "ElasticOrthotropicPlaneStress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticPlaneStress": [
+    [
+     "ElasticPlaneStress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "FAFourSteelPCPlaneStress": [
+    [
+     "FAFourSteelPCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAFourSteelRCPlaneStress": [
+    [
+     "FAFourSteelRCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAPrestressedConcretePlaneStress": [
+    [
+     "FAPrestressedConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAReinforceConcretePlaneStress": [
+    [
+     "FAReinforceConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FSAM": [
+    [
+     "FSAM",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "FluidSolidPorous": [
+    [
+     "FluidSolidPorous",
+     "o3seespy/command/nd_material/uc_san_diego_ud_soil.py"
+    ]
+   ],
+   "InitStrain": [
+    [
+     "InitStrain",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "InitStressNDMaterial": [
+    [
+     "InitStressNDMaterial",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "InitialStateAnalysisWrapper": [
+    [
+     "InitialStateAnalysisWrapper",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "J2BeamFiber": [
+    [
+     "J2BeamFiber",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "J2Plasticity": [
+    [
+     "J2Plasticity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "J2PlasticityThermal": [
+    [
+     "J2PlasticityThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "J2PlateFibre": [
+    [
+     "J2PlateFibre",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "LinearElasticGGmax": [
+    [
+     "LinearElasticGGmax",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ManzariDafalias": [
+    [
+     "ManzariDafalias",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "MaterialCMM": [
+    [
+     "MaterialCMM",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "MinMax": [
+    [
+     "MinMax",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "MultiYieldSurfaceClay": [
+    [
+     "MultiYieldSurfaceClay",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "MultiaxialCyclicPlasticity": [
+    [
+     "MultiaxialCyclicPlasticity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "Orthotropic": [
+    [
+     "Orthotropic",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "OrthotropicRAConcrete": [
+    [
+     "OrthotropicRAConcrete",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PM4Sand": [
+    [
+     "PM4Sand",
+     "o3seespy/command/nd_material/other_material.py"
+    ]
+   ],
+   "PM4Silt": [
+    [
+     "PM4Silt",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "Parallel3D": [
+    [
+     "Parallel3D",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "PlaneStrain": [
+    [
+     "PlaneStrain",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PlaneStress": [
+    [
+     "PlaneStress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PlaneStressSimplifiedJ2": [
+    [
+     "PlaneStressSimplifiedJ2",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PlaneStressUserMaterial": [
+    [
+     "PlaneStressUserMaterial",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlasticDamageConcrete3d": [
+    [
+     "PlasticDamageConcrete3d",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PlasticDamageConcretePlaneStress": [
+    [
+     "PlasticDamageConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlateFiber": [
+    [
+     "PlateFiber",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PlateFiberMaterialThermal": [
+    [
+     "PlateFiberMaterialThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "PlateFromPlaneStress": [
+    [
+     "PlateFromPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlateFromPlaneStressThermal": [
+    [
+     "PlateFromPlaneStressThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "PlateRebar": [
+    [
+     "PlateRebar",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlateRebarMaterialThermal": [
+    [
+     "PlateRebarMaterialThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "PressureDependMultiYield": [
+    [
+     "PressureDependMultiYield",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "PressureDependMultiYield02": [
+    [
+     "PressureDependMultiYield02",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "PressureDependMultiYield03": [
+    [
+     "PressureDependMultiYield03",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "PressureDependentElastic3D": [
+    [
+     "PressureDependentElastic3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "PressureIndependMultiYield": [
+    [
+     "PressureIndependMultiYield",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "PrestressedConcretePlaneStress": [
+    [
+     "PrestressedConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "RAFourSteelPCPlaneStress": [
+    [
+     "RAFourSteelPCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "RAFourSteelRCPlaneStress": [
+    [
+     "RAFourSteelRCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ReinforceConcretePlaneStress": [
+    [
+     "ReinforceConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "SAniSandMS": [
+    [
+     "SAniSandMS",
+     "o3seespy/command/nd_material/uandes_materials.py"
+    ]
+   ],
+   "Series3D": [
+    [
+     "Series3D",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "SmearedSteelDoubleLayer": [
+    [
+     "SmearedSteelDoubleLayer",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "StressDensityModel": [
+    [
+     "StressDensity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "TruncatedDP": [
+    [
+     "TruncatedDP",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "UVCmultiaxial": [
+    [
+     "UVCmultiaxial",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "UVCplanestress": [
+    [
+     "UVCplanestress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "VonPapaDamage": [
+    [
+     "VonPapaDamage",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ]
+  },
+  "official": [
+   "3DJ2",
+   "ASDConcrete3D",
+   "ASDPlasticMaterial",
+   "ASDPlasticMaterial3D",
+   "AcousticMedium",
+   "BeamFiber",
+   "BeamFiber2d",
+   "BeamFiber2dPS",
+   "BeamFiberMaterial",
+   "BoundingCamClay",
+   "CapPlasticity",
+   "ConcreteMcftNonlinear5",
+   "ConcreteMcftNonlinear7",
+   "ConcreteS",
+   "ContactMaterial2D",
+   "ContactMaterial3D",
+   "CycLiqCP",
+   "CycLiqCPSP",
+   "Damage2p",
+   "DruckerPrager",
+   "ElasticIsotropic",
+   "ElasticIsotropic3D",
+   "ElasticIsotropic3DThermal",
+   "ElasticIsotropicThermal",
+   "ElasticOrthotropic",
+   "ElasticOrthotropic3D",
+   "ElasticOrthotropicPlaneStress",
+   "ElasticPlaneStress",
+   "FAFourSteelPCPlaneStress",
+   "FAFourSteelRCPlaneStress",
+   "FAPrestressedConcretePlaneStress",
+   "FAReinforceConcretePlaneStress",
+   "FAReinforcedConcretePlaneStress",
+   "FSAM",
+   "FluidSolidPorous",
+   "InitStrain",
+   "InitStress",
+   "InitStressND",
+   "InitStressNDMaterial",
+   "InitialStateAnalysisWrapper",
+   "J2",
+   "J2BeamFiber",
+   "J2Plasticity",
+   "J2PlasticityThermal",
+   "J2PlateFibre",
+   "J2Thermal",
+   "LinearElasticGGmax",
+   "MCP",
+   "ManzariDafalias",
+   "MaterialCMM",
+   "MinMax",
+   "MultiYieldSurfaceClay",
+   "MultiaxialCyclicPlasticity",
+   "Orthotropic",
+   "OrthotropicRAConcrete",
+   "PM4Sand",
+   "PM4Silt",
+   "Parallel3D",
+   "PlaneStrain",
+   "PlaneStrainMaterial",
+   "PlaneStress",
+   "PlaneStressMaterial",
+   "PlaneStressSimplifiedJ2",
+   "PlaneStressUserMaterial",
+   "PlasticDamageConcrete3d",
+   "PlasticDamageConcretePlaneStress",
+   "PlateFiber",
+   "PlateFiberMaterial",
+   "PlateFiberMaterialThermal",
+   "PlateFiberThermal",
+   "PlateFromPlaneStress",
+   "PlateFromPlaneStressMaterial",
+   "PlateFromPlaneStressThermal",
+   "PlateRebar",
+   "PlateRebarMaterial",
+   "PlateRebarMaterialThermal",
+   "PlateRebarThermal",
+   "PressureDependMultiYield",
+   "PressureDependMultiYield02",
+   "PressureDependMultiYield03",
+   "PressureDependentElastic3D",
+   "PressureIndependMultiYield",
+   "PrestressedConcretePlaneStress",
+   "RAFourSteelPCPlaneStress",
+   "RAFourSteelRCPlaneStress",
+   "ReinforceConcretePlaneStress",
+   "ReinforcedConcretePlaneStress",
+   "SAniSandMS",
+   "Series3D",
+   "Simplified3DJ2",
+   "SmearedSteelDoubleLayer",
+   "StressDensity",
+   "StressDensityModel",
+   "TruncatedDP",
+   "UVCmultiaxial",
+   "UVCplanestress",
+   "VonPapaDamage",
+   "stressDensity"
+  ],
+  "official_parser": {
+   "3DJ2": "OPS_SimplifiedJ2",
+   "ASDConcrete3D": "OPS_ASDConcrete3DMaterial",
+   "ASDPlasticMaterial": "OPS_AllASDPlasticMaterial3Ds",
+   "ASDPlasticMaterial3D": "OPS_AllASDPlasticMaterial3Ds",
+   "AcousticMedium": "OPS_AcousticMedium",
+   "BeamFiber": "OPS_BeamFiberMaterial",
+   "BeamFiber2d": "OPS_BeamFiberMaterial2d",
+   "BeamFiber2dPS": "OPS_BeamFiberMaterial2dPS",
+   "BeamFiberMaterial": "OPS_BeamFiberMaterial",
+   "BoundingCamClay": "OPS_BoundingCamClayMaterial",
+   "CapPlasticity": "OPS_CapPlasticity",
+   "ConcreteMcftNonlinear5": "OPS_ConcreteMcftNonlinear5",
+   "ConcreteMcftNonlinear7": "OPS_ConcreteMcftNonlinear7",
+   "ConcreteS": "OPS_ConcreteS",
+   "ContactMaterial2D": "OPS_ContactMaterial2DMaterial",
+   "ContactMaterial3D": "OPS_ContactMaterial3DMaterial",
+   "CycLiqCP": "OPS_CycLiqCPMaterial",
+   "CycLiqCPSP": "OPS_CycLiqCPSPMaterial",
+   "Damage2p": "OPS_Damage2p",
+   "DruckerPrager": "OPS_DruckerPragerMaterial",
+   "ElasticIsotropic": "OPS_ElasticIsotropicMaterial",
+   "ElasticIsotropic3D": "OPS_ElasticIsotropic3D",
+   "ElasticIsotropic3DThermal": "OPS_ElasticIsotropicMaterialThermal",
+   "ElasticIsotropicThermal": "OPS_ElasticIsotropicMaterialThermal",
+   "ElasticOrthotropic": "OPS_ElasticOrthotropicMaterial",
+   "ElasticOrthotropic3D": "OPS_ElasticOrthotropicMaterial",
+   "ElasticOrthotropicPlaneStress": "OPS_ElasticOrthotropicPlaneStress",
+   "ElasticPlaneStress": "OPS_ElasticPlaneStress",
+   "FAFourSteelPCPlaneStress": "OPS_FAFourSteelPCPlaneStressMaterial",
+   "FAFourSteelRCPlaneStress": "OPS_FAFourSteelRCPlaneStressMaterial",
+   "FAPrestressedConcretePlaneStress": "OPS_FAPrestressedConcretePlaneStressMaterial",
+   "FAReinforceConcretePlaneStress": "OPS_FAReinforcedConcretePlaneStressMaterial",
+   "FAReinforcedConcretePlaneStress": "OPS_FAReinforcedConcretePlaneStressMaterial",
+   "FSAM": "OPS_FSAMMaterial",
+   "FluidSolidPorous": "OPS_FluidSolidPorousMaterial",
+   "InitStrain": "OPS_InitStrainNDMaterial",
+   "InitStress": "OPS_InitStressNDMaterial",
+   "InitStressND": "OPS_InitStressNDMaterial",
+   "InitStressNDMaterial": "OPS_InitStressNDMaterial",
+   "InitialStateAnalysisWrapper": "OPS_InitialStateAnalysisWrapperMaterial",
+   "J2": "OPS_J2Plasticity",
+   "J2BeamFiber": "J2BeamFiber2Dor3D",
+   "J2Plasticity": "OPS_J2Plasticity",
+   "J2PlasticityThermal": "OPS_J2PlasticityThermal",
+   "J2PlateFibre": "OPS_J2PlateFibreMaterial",
+   "J2Thermal": "OPS_J2PlasticityThermal",
+   "LinearElasticGGmax": "OPS_LinearElasticGGmaxMaterial",
+   "MCP": "OPS_MultiaxialCyclicPlasticity",
+   "ManzariDafalias": "OPS_ManzariDafaliasMaterial",
+   "MaterialCMM": "OPS_MaterialCMM",
+   "MinMax": "OPS_MinMaxNDMaterial",
+   "MultiYieldSurfaceClay": "OPS_MultiYieldSurfaceClay",
+   "MultiaxialCyclicPlasticity": "OPS_MultiaxialCyclicPlasticity",
+   "Orthotropic": "OPS_OrthotropicMaterial",
+   "OrthotropicRAConcrete": "OPS_OrthotropicRotatingAngleConcreteT2DMaterial01",
+   "PM4Sand": "OPS_PM4SandMaterial",
+   "PM4Silt": "OPS_PM4SiltMaterial",
+   "Parallel3D": "OPS_Parallel3DMaterial",
+   "PlaneStrain": "OPS_PlaneStrain",
+   "PlaneStrainMaterial": "OPS_PlaneStrain",
+   "PlaneStress": "OPS_PlaneStress",
+   "PlaneStressMaterial": "OPS_PlaneStress",
+   "PlaneStressSimplifiedJ2": "OPS_PlaneStressSimplifiedJ2",
+   "PlaneStressUserMaterial": "OPS_PlaneStressUserMaterial",
+   "PlasticDamageConcrete3d": "OPS_NewPlasticDamageConcrete3d",
+   "PlasticDamageConcretePlaneStress": "OPS_NewPlasticDamageConcretePlaneStress",
+   "PlateFiber": "OPS_PlateFiberMaterial",
+   "PlateFiberMaterial": "OPS_PlateFiberMaterial",
+   "PlateFiberMaterialThermal": "OPS_PlateFiberMaterialThermal",
+   "PlateFiberThermal": "OPS_PlateFiberMaterialThermal",
+   "PlateFromPlaneStress": "OPS_PlateFromPlaneStressMaterial",
+   "PlateFromPlaneStressMaterial": "OPS_PlateFromPlaneStressMaterial",
+   "PlateFromPlaneStressThermal": "OPS_PlateFromPlaneStressMaterialThermal",
+   "PlateRebar": "OPS_PlateRebarMaterial",
+   "PlateRebarMaterial": "OPS_PlateRebarMaterial",
+   "PlateRebarMaterialThermal": "OPS_PlateRebarMaterialThermal",
+   "PlateRebarThermal": "OPS_PlateRebarMaterialThermal",
+   "PressureDependMultiYield": "OPS_PressureDependMultiYield",
+   "PressureDependMultiYield02": "OPS_PressureDependMultiYield02",
+   "PressureDependMultiYield03": "OPS_PressureDependMultiYield03",
+   "PressureDependentElastic3D": "OPS_PressureDependentElastic3D",
+   "PressureIndependMultiYield": "OPS_PressureIndependMultiYield",
+   "PrestressedConcretePlaneStress": "OPS_PrestressedConcretePlaneStressMaterial",
+   "RAFourSteelPCPlaneStress": "OPS_RAFourSteelPCPlaneStressMaterial",
+   "RAFourSteelRCPlaneStress": "OPS_RAFourSteelRCPlaneStressMaterial",
+   "ReinforceConcretePlaneStress": "OPS_ReinforcedConcretePlaneStressMaterial",
+   "ReinforcedConcretePlaneStress": "OPS_ReinforcedConcretePlaneStressMaterial",
+   "SAniSandMS": "OPS_SAniSandMSMaterial",
+   "Series3D": "OPS_Series3DMaterial",
+   "Simplified3DJ2": "OPS_SimplifiedJ2",
+   "SmearedSteelDoubleLayer": "OPS_SmearedSteelDoubleLayerT2DMaterial01",
+   "StressDensity": "OPS_StressDensityMaterial",
+   "StressDensityModel": "OPS_StressDensityMaterial",
+   "TruncatedDP": "OPS_LinearCap",
+   "UVCmultiaxial": "OPS_UVCmultiaxial",
+   "UVCplanestress": "OPS_UVCplanestress",
+   "VonPapaDamage": "OPS_VonPapaDamage",
+   "stressDensity": "OPS_StressDensityMaterial"
+  },
+  "xara": [
+   "3DJ2",
+   "ASDConcrete3D",
+   "ASDPlasticMaterial",
+   "AcousticMedium",
+   "BeamFiber",
+   "BeamFiber2d",
+   "BeamFiber2dPS",
+   "Bidirectional",
+   "BoundingCamClay",
+   "CapPlasticity",
+   "Concrete",
+   "ConcreteMcftNonLinear5",
+   "ConcreteMcftNonLinear7",
+   "ConcreteS",
+   "ContactMaterial2D",
+   "ContactMaterial3D",
+   "CycLiqCP",
+   "CycLiqCPSP",
+   "Damage2p",
+   "DruckerPrager",
+   "DruckerPragerThermal",
+   "ElasticIsotropic",
+   "ElasticIsotropic3D",
+   "ElasticIsotropic3DThermal",
+   "ElasticOrthotropic",
+   "ElasticOrthotropicPlaneStress",
+   "FAFourSteelPCPlaneStress",
+   "FAFourSteelRCPlaneStress",
+   "FAPrestressedConcretePlaneStress",
+   "FAReinforcedConcretePlaneStress",
+   "FSAM",
+   "Faria1998",
+   "FariaPlasticDamage",
+   "FluidSolidPorous",
+   "GeneralizedJ2",
+   "IncrementalElasticIsotropic3D",
+   "InitStrain",
+   "InitStrainMaterial",
+   "InitStressMaterial",
+   "InitialStateAnalysisWrapper",
+   "InitialStrain",
+   "J2",
+   "J2BeamFiber",
+   "J2BeamThread",
+   "J2CyclicBoundingSurface",
+   "J2L",
+   "J2N",
+   "J2Plasticity",
+   "J2PlasticityThermal",
+   "J2PlateFibre",
+   "J2Simplified",
+   "J2Thermal",
+   "MCP",
+   "ManzariDafalias",
+   "ManzariDafaliasRO",
+   "MultiYieldSurfaceClay",
+   "MultiaxialCyclicPlasticity",
+   "NonlinearJ2",
+   "NonlinearJ2-UVC",
+   "Orthotropic",
+   "OrthotropicRAConcrete",
+   "PM4Sand",
+   "PM4Silt",
+   "Parallel3D",
+   "Parallel3DMaterial",
+   "PlaneStrain",
+   "PlaneStrainMaterial",
+   "PlaneStress",
+   "PlaneStressLayeredMaterial",
+   "PlaneStressMaterial",
+   "PlaneStressRebarMaterial",
+   "PlaneStressSimplifiedJ2",
+   "PlaneStressUserMaterial",
+   "PlasticDamageConcrete",
+   "PlasticDamageConcretePlaneStress",
+   "PlasticJ2",
+   "PlateFiber",
+   "PlateFiberMaterial",
+   "PlateFromPlaneStress",
+   "PlateFromPlaneStressMaterial",
+   "PlateFromPlaneStressThermal",
+   "PlateRebar",
+   "PlateRebarMaterial",
+   "PressureDependMultiYield",
+   "PressureDependMultiYield02",
+   "PressureDependMultiYield03",
+   "PressureDependentElastic3D",
+   "PressureIndependMultiYield",
+   "PrestressedConcretePlaneStress",
+   "RAFourSteelRCPlaneStress",
+   "RAFourSteetPCPlaneStress",
+   "ReinforcedConcretePlaneStress",
+   "SAniSandMS",
+   "Series3DMaterial",
+   "Simplified3DJ2",
+   "SimplifiedJ2",
+   "SmearedSteelDoubleLayer",
+   "TruncatedDP",
+   "UVCmultiaxial",
+   "UVCplanestress",
+   "stressDensity"
+  ]
+ },
+ "uniaxial_material": {
+  "o3": {
+   "ASDConcrete1D": [
+    [
+     "ASDConcrete1D",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ASDSteel1D": [
+    [
+     "ASDSteel1D",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "ASD_SMA_3K": [
+    [
+     "ASDSMA3K",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "AxialSp": [
+    [
+     "AxialSp",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "AxialSpHD": [
+    [
+     "AxialSpHD",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "BWBN": [
+    [
+     "BWBN",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Backbone": [
+    [
+     "Backbone",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "BarSlip": [
+    [
+     "BarSlip",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Bilin": [
+    [
+     "Bilin",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Bilin02": [
+    [
+     "Bilin02",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "BilinearOilDamper": [
+    [
+     "BilinearOilDamper",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Bond_SP01": [
+    [
+     "BondSP01",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "BoucWen": [
+    [
+     "BoucWen",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "BoucWenInfill": [
+    [
+     "BoucWenInfill",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "BoucWenOriginal": [
+    [
+     "BoucWenOriginal",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "CFSSSWP": [
+    [
+     "CFSSSWP",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "CFSWSWP": [
+    [
+     "CFSWSWP",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Cable": [
+    [
+     "Cable",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Cast": [
+    [
+     "Cast",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Concrete01": [
+    [
+     "Concrete01",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete01WithSITC": [
+    [
+     "Concrete01WithSITC",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete02": [
+    [
+     "Concrete02",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete02IS": [
+    [
+     "Concrete02IS",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete02Thermal": [
+    [
+     "Concrete02Thermal",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete04": [
+    [
+     "Concrete04",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete06": [
+    [
+     "Concrete06",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Concrete07": [
+    [
+     "Concrete07",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteCM": [
+    [
+     "ConcreteCM",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteD": [
+    [
+     "ConcreteD",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteL01": [
+    [
+     "ConcreteL01",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteSakaiKawashima": [
+    [
+     "ConcreteSakaiKawashima",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteZ01": [
+    [
+     "ConcreteZ01",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteZBH_fitted": [
+    [
+     "ConcreteZBH_fitted",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteZBH_original": [
+    [
+     "ConcreteZBH_original",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcreteZBH_smoothed": [
+    [
+     "ConcreteZBH_smoothed",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConcretewBeta": [
+    [
+     "ConcretewBeta",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConfinedConcrete": [
+    [
+     "ConfinedConcrete",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "ConfinedConcrete01": [
+    [
+     "ConfinedConcrete01",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Continuum": [
+    [
+     "Continuum",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "CoulombDamper": [
+    [
+     "CoulombDamper",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "Creep": [
+    [
+     "Creep",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "CreepShrinkageACI209": [
+    [
+     "CreepShrinkageACI209",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Damper": [
+    [
+     "Damper",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "Dodd_Restrepo": [
+    [
+     "DoddRestrepo",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "DowelType": [
+    [
+     "DowelType",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "DuctileFracture": [
+    [
+     "DuctileFracture",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "ECC01": [
+    [
+     "ECC01",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ENT": [
+    [
+     "ENT",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Elastic": [
+    [
+     "Elastic",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Elastic2": [
+    [
+     "Elastic2",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ElasticBilin": [
+    [
+     "ElasticBilin",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ElasticMultiLinear": [
+    [
+     "ElasticMultiLinear",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ElasticPP": [
+    [
+     "ElasticPP",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ElasticPPGap": [
+    [
+     "ElasticPPGap",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ElasticPowerFunc": [
+    [
+     "ElasticPowerFunc",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ElasticThermal": [
+    [
+     "ElasticThermal",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "FRCC": [
+    [
+     "FRCC",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "FRPConfinedConcrete": [
+    [
+     "FRPConfinedConcrete",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "FRPConfinedConcrete02": [
+    [
+     "FRPConfinedConcrete02JacketC",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ],
+    [
+     "FRPConfinedConcrete02Ultimate",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Fatigue": [
+    [
+     "Fatigue",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "FlagShape": [
+    [
+     "FlagShape",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "GMG_CyclicReinforcedConcrete": [
+    [
+     "GMGCyclicReinforcedConcrete",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "GNG": [
+    [
+     "GNG",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Hardening": [
+    [
+     "Hardening",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Hertzdamp": [
+    [
+     "HertzDamp",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "HookGap": [
+    [
+     "HookGap",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "HyperbolicGapMaterial": [
+    [
+     "HyperbolicGapMaterial",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Hysteretic": [
+    [
+     "Hysteretic",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "HystereticAsym": [
+    [
+     "HystereticAsym",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "HystereticPoly": [
+    [
+     "HystereticPoly",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "HystereticSM": [
+    [
+     "HystereticSM",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "HystereticSmooth": [
+    [
+     "HystereticSmooth",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "IMKBilin": [
+    [
+     "IMKBilin",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "IMKPeakOriented": [
+    [
+     "IMKPeakOriented",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "IMKPinching": [
+    [
+     "IMKPinching",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ImpactMaterial": [
+    [
+     "ImpactMaterial",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "InitStrainMaterial": [
+    [
+     "InitStrainMaterial",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "InitStressMaterial": [
+    [
+     "InitStressMaterial",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "JankowskiImpact": [
+    [
+     "JankowskiImpact",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "KikuchiAikenHDR": [
+    [
+     "KikuchiAikenHDR",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "KikuchiAikenLRB": [
+    [
+     "KikuchiAikenLRB",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "LimitState": [
+    [
+     "LimitState",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Masonry": [
+    [
+     "Masonry",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Masonryt": [
+    [
+     "Masonryt",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Maxwell": [
+    [
+     "Maxwell",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "MinMax": [
+    [
+     "MinMax",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ModIMKPeakOriented": [
+    [
+     "ModIMKPeakOriented",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ModIMKPeakOriented02": [
+    [
+     "ModIMKPeakOriented02",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ModIMKPinching": [
+    [
+     "ModIMKPinching",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ModIMKPinching02": [
+    [
+     "ModIMKPinching02",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "MultiLinear": [
+    [
+     "MultiLinear",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Multiplier": [
+    [
+     "Multiplier",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "OOHysteretic": [
+    [
+     "OOHysteretic",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "OriginCentered": [
+    [
+     "OriginCentered",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Parallel": [
+    [
+     "Parallel",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "PathIndependent": [
+    [
+     "PathIndependent",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Penalty": [
+    [
+     "Penalty",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Pinching4": [
+    [
+     "Pinching4",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "PinchingLimitStateMaterial": [
+    [
+     "PinchingLimitStateMaterial",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Pipe": [
+    [
+     "Pipe",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "PyLiq1": [
+    [
+     "PyLiq1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "PySimple1": [
+    [
+     "PySimple1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "PySimple2": [
+    [
+     "PySimple2",
+     "o3seespy/command/uniaxial_material/unlisted.py"
+    ]
+   ],
+   "QbSandCPT": [
+    [
+     "QbSandCPT",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "QzLiq1": [
+    [
+     "QzLiq1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "QzSimple1": [
+    [
+     "QzSimple1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "QzSimple2": [
+    [
+     "QzSimple2",
+     "o3seespy/command/uniaxial_material/unlisted.py"
+    ]
+   ],
+   "RambergOsgoodSteel": [
+    [
+     "RambergOsgoodSteel",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Ratchet": [
+    [
+     "Ratchet",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ReinforcingSteel": [
+    [
+     "ReinforcingSteelGABuck",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ],
+    [
+     "ReinforcingSteel",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ],
+    [
+     "ReinforcingSteelDMBuck",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ],
+    [
+     "ReinforcingSteelCMFatigue",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ],
+    [
+     "ReinforcingSteelIsoHard",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ],
+    [
+     "ReinforcingSteelMPCurveParams",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "ResilienceLow": [
+    [
+     "ResilienceLow",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "ResilienceMaterialHR": [
+    [
+     "ResilienceMaterialHR",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "SAWS": [
+    [
+     "SAWS",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "SLModel": [
+    [
+     "SLModel",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "SMA": [
+    [
+     "SMA",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SPSW02": [
+    [
+     "SPSW02",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "SelfCentering": [
+    [
+     "SelfCentering",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Series": [
+    [
+     "Series",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "ShearPanel": [
+    [
+     "ShearPanel",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "SimpleFracture": [
+    [
+     "SimpleFracture",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SmoothPSConcrete": [
+    [
+     "SmoothPSConcrete",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "Steel01": [
+    [
+     "Steel01",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel01Thermal": [
+    [
+     "Steel01Thermal",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel02": [
+    [
+     "Steel02",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel02Fatigue": [
+    [
+     "Steel02Fatigue",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel02Thermal": [
+    [
+     "Steel02Thermal",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel03": [
+    [
+     "Steel03",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel2": [
+    [
+     "Steel2",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "Steel4": [
+    [
+     "Steel4",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelBRB": [
+    [
+     "SteelBRB",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelDRC": [
+    [
+     "SteelDRC",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelFractureDI": [
+    [
+     "SteelFractureDI",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelMP": [
+    [
+     "SteelMP",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelMPF": [
+    [
+     "SteelMPF",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "SteelZ01": [
+    [
+     "SteelZ01",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "TDConcrete": [
+    [
+     "TDConcrete",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "TDConcreteEXP": [
+    [
+     "TDConcreteEXP",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "TDConcreteMC10": [
+    [
+     "TDConcreteMC10",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "TDConcreteMC10NL": [
+    [
+     "TDConcreteMC10NL",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "TDConcreteNL": [
+    [
+     "TDConcreteNL",
+     "o3seespy/command/uniaxial_material/concrete.py"
+    ]
+   ],
+   "TendonL01": [
+    [
+     "TendonL01",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "TensionOnly": [
+    [
+     "TensionOnly",
+     "o3seespy/command/uniaxial_material/standard.py"
+    ]
+   ],
+   "Trilinwp": [
+    [
+     "Trilinwp",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "Trilinwp2": [
+    [
+     "Trilinwp2",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "TzLiq1": [
+    [
+     "TzLiq1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "TzSandCPT": [
+    [
+     "TzSandCPT",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "TzSimple1": [
+    [
+     "TzSimple1",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ],
+   "TzSimple2": [
+    [
+     "TzSimple2",
+     "o3seespy/command/uniaxial_material/unlisted.py"
+    ]
+   ],
+   "UVCuniaxial": [
+    [
+     "UVCuniaxial",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "UniaxialJ2Plasticity": [
+    [
+     "UniaxialJ2Plasticity",
+     "o3seespy/command/uniaxial_material/steel.py"
+    ]
+   ],
+   "ViscoelasticGap": [
+    [
+     "ViscoelasticGap",
+     "o3seespy/command/uniaxial_material/damper.py"
+    ]
+   ],
+   "Viscous": [
+    [
+     "Viscous",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "ViscousDamper": [
+    [
+     "ViscousDamper",
+     "o3seespy/command/uniaxial_material/other.py"
+    ]
+   ],
+   "pyUCLA": [
+    [
+     "PYUCLA",
+     "o3seespy/command/uniaxial_material/pytz.py"
+    ]
+   ]
+  },
+  "official": [
+   "APDFMD",
+   "APDMD",
+   "APDVFD",
+   "ASDConcrete1D",
+   "ASDSteel1D",
+   "ASD_SMA_3K",
+   "AxialSp",
+   "AxialSpHD",
+   "BWBN",
+   "Backbone",
+   "BarSlip",
+   "Bilin",
+   "Bilin02",
+   "BilinMaterial",
+   "BilinearOilDamper",
+   "Bond",
+   "Bond_SP01",
+   "BoucWen",
+   "BoucWenInfill",
+   "BoucWenOriginal",
+   "CFSSSWP",
+   "CFSWSWP",
+   "Cable",
+   "Cast",
+   "CastFuse",
+   "Concrete01",
+   "Concrete01WithSITC",
+   "Concrete02",
+   "Concrete02IS",
+   "Concrete02Thermal",
+   "Concrete04",
+   "Concrete06",
+   "Concrete07",
+   "ConcreteCM",
+   "ConcreteD",
+   "ConcreteECThermal",
+   "ConcreteL01",
+   "ConcreteL01Material",
+   "ConcreteSakaiKawashima",
+   "ConcreteZ01",
+   "ConcreteZ01Material",
+   "ConcreteZBH_fitted",
+   "ConcreteZBH_original",
+   "ConcreteZBH_smoothed",
+   "ConcretewBeta",
+   "ConfinedConcrete",
+   "ConfinedConcrete01",
+   "Continuum",
+   "CoulombDamper",
+   "CreepShrinkageACI209",
+   "Damper",
+   "DamperMaterial",
+   "DoddRestr",
+   "DoddRestrepo",
+   "Dodd_Restrepo",
+   "DowelType",
+   "DuctileFracture",
+   "ECC01",
+   "ENT",
+   "Elastic",
+   "Elastic2",
+   "ElasticBilin",
+   "ElasticBilinear",
+   "ElasticMultiLinear",
+   "ElasticPP",
+   "ElasticPPGap",
+   "ElasticPowerFunc",
+   "ElasticThermal",
+   "FRCC",
+   "FRPConfinedConcrete",
+   "FRPConfinedConcrete02",
+   "Fatigue",
+   "FlagShape",
+   "FrictionSpringDamper",
+   "GMG_CyclicReinforcedConcrete",
+   "GNG",
+   "GPCConcrete01",
+   "Hardening",
+   "HertzDamp",
+   "Hertzdamp",
+   "HookGap",
+   "HyperbolicGapMaterial",
+   "Hysteretic",
+   "HystereticAsym",
+   "HystereticPoly",
+   "HystereticSM",
+   "HystereticSmooth",
+   "IMKBilin",
+   "IMKPeakOriented",
+   "IMKPinching",
+   "Impact",
+   "ImpactMaterial",
+   "InitStrain",
+   "InitStrainMaterial",
+   "InitStress",
+   "InitStressMaterial",
+   "JankowskiImpact",
+   "KikuchiAikenHDR",
+   "KikuchiAikenLRB",
+   "LimitState",
+   "Masonry",
+   "Masonryt",
+   "Maxwell",
+   "MaxwellMaterial",
+   "MinMax",
+   "MinMaxMaterial",
+   "ModIMKPeakOriented",
+   "ModIMKPeakOriented02",
+   "ModIMKPinching",
+   "ModIMKPinching02",
+   "MultiLinear",
+   "Multiplier",
+   "OOHysteretic",
+   "OriginCentered",
+   "PYUCLA",
+   "Parallel",
+   "PathIndependent",
+   "Penalty",
+   "Pinching4",
+   "PinchingLimitStateMaterial",
+   "Pipe",
+   "PyLiq1",
+   "PySimple1",
+   "PySimple2",
+   "QbSandCPT",
+   "QzLiq1",
+   "QzSimple1",
+   "QzSimple2",
+   "RambergOsgood",
+   "RambergOsgoodSteel",
+   "Ratchet",
+   "ReinforcingSteel",
+   "ResilienceLow",
+   "ResilienceMaterialHR",
+   "Restrepo",
+   "SAWS",
+   "SAWSMaterial",
+   "SLModel",
+   "SMA",
+   "SPSW02",
+   "SelfCentering",
+   "Series",
+   "ShearPanel",
+   "SimpleFracture",
+   "SimpleFractureMaterial",
+   "SmoothPSConcrete",
+   "StainlessECThermal",
+   "Steel01",
+   "Steel01Thermal",
+   "Steel02",
+   "Steel02Fatigue",
+   "Steel02Thermal",
+   "Steel03",
+   "Steel2",
+   "Steel4",
+   "SteelBRB",
+   "SteelDRC",
+   "SteelECThermal",
+   "SteelFractureDI",
+   "SteelMP",
+   "SteelMPF",
+   "SteelZ01",
+   "SteelZ01Material",
+   "TDConcrete",
+   "TDConcreteEXP",
+   "TDConcreteMC10",
+   "TDConcreteMC10NL",
+   "TDConcreteNL",
+   "TendonL01",
+   "TendonL01Material",
+   "TensionOnly",
+   "Trilinwp",
+   "Trilinwp2",
+   "TzLiq1",
+   "TzSandCPT",
+   "TzSimple1",
+   "TzSimple2",
+   "UVCuniaxial",
+   "UniaxialJ2Plasticity",
+   "ViscoelasticGap",
+   "Viscous",
+   "ViscousDamper",
+   "frictionSpringDamper",
+   "pyUCLA"
+  ],
+  "official_parser": {
+   "APDFMD": "OPS_APDFMD",
+   "APDMD": "OPS_APDMD",
+   "APDVFD": "OPS_APDVFD",
+   "ASDConcrete1D": "OPS_ASDConcrete1DMaterial",
+   "ASDSteel1D": "OPS_ASDSteel1DMaterial",
+   "ASD_SMA_3K": "OPS_ASD_SMA_3K",
+   "AxialSp": "OPS_AxialSp",
+   "AxialSpHD": "OPS_AxialSpHD",
+   "BWBN": "OPS_BWBN",
+   "Backbone": "OPS_BackboneMaterial",
+   "BarSlip": "OPS_BarSlipMaterial",
+   "Bilin": "OPS_Bilin",
+   "Bilin02": "OPS_Bilin02",
+   "BilinMaterial": "OPS_Bilin",
+   "BilinearOilDamper": "OPS_BilinearOilDamper",
+   "Bond": "OPS_Bond_SP01",
+   "Bond_SP01": "OPS_Bond_SP01",
+   "BoucWen": "OPS_BoucWenMaterial",
+   "BoucWenInfill": "OPS_BoucWenInfill",
+   "BoucWenOriginal": "OPS_BoucWenOriginal",
+   "CFSSSWP": "OPS_CFSSSWP",
+   "CFSWSWP": "OPS_CFSWSWP",
+   "Cable": "OPS_CableMaterial",
+   "Cast": "OPS_Cast",
+   "CastFuse": "OPS_Cast",
+   "Concrete01": "OPS_Concrete01",
+   "Concrete01WithSITC": "OPS_Concrete01WithSITC",
+   "Concrete02": "OPS_Concrete02",
+   "Concrete02IS": "OPS_Concrete02IS",
+   "Concrete02Thermal": "OPS_Concrete02Thermal",
+   "Concrete04": "OPS_Concrete04",
+   "Concrete06": "OPS_Concrete06",
+   "Concrete07": "OPS_Concrete07",
+   "ConcreteCM": "OPS_ConcreteCM",
+   "ConcreteD": "OPS_ConcreteD",
+   "ConcreteECThermal": "OPS_ConcreteECThermal",
+   "ConcreteL01": "OPS_ConcreteL01Material",
+   "ConcreteL01Material": "OPS_ConcreteL01Material",
+   "ConcreteSakaiKawashima": "OPS_ConcreteSakaiKawashima",
+   "ConcreteZ01": "OPS_ConcreteZ01Material",
+   "ConcreteZ01Material": "OPS_ConcreteZ01Material",
+   "ConcreteZBH_fitted": "OPS_ConcreteZBH_fitted",
+   "ConcreteZBH_original": "OPS_ConcreteZBH_original",
+   "ConcreteZBH_smoothed": "OPS_ConcreteZBH_smoothed",
+   "ConcretewBeta": "OPS_ConcretewBeta",
+   "ConfinedConcrete": "OPS_ConfinedConcrete01Material",
+   "ConfinedConcrete01": "OPS_ConfinedConcrete01Material",
+   "Continuum": "OPS_ContinuumUniaxialMaterial",
+   "CoulombDamper": "OPS_CoulombDamperMaterial",
+   "CreepShrinkageACI209": "OPS_CreepShrinkageACI209",
+   "Damper": "OPS_DamperMaterial",
+   "DamperMaterial": "OPS_DamperMaterial",
+   "DoddRestr": "OPS_DoddRestr",
+   "DoddRestrepo": "OPS_Dodd_Restrepo",
+   "Dodd_Restrepo": "OPS_Dodd_Restrepo",
+   "DowelType": "OPS_DowelType",
+   "DuctileFracture": "OPS_DuctileFracture",
+   "ECC01": "OPS_ECC01",
+   "ENT": "OPS_ENTMaterial",
+   "Elastic": "OPS_ElasticMaterial",
+   "Elastic2": "OPS_Elastic2Material",
+   "ElasticBilin": "OPS_ElasticBilin",
+   "ElasticBilinear": "OPS_ElasticBilin",
+   "ElasticMultiLinear": "OPS_ElasticMultiLinear",
+   "ElasticPP": "OPS_ElasticPPMaterial",
+   "ElasticPPGap": "OPS_EPPGapMaterial",
+   "ElasticPowerFunc": "OPS_ElasticPowerFunc",
+   "ElasticThermal": "OPS_ElasticMaterialThermal",
+   "FRCC": "OPS_FRCC",
+   "FRPConfinedConcrete": "OPS_FRPConfinedConcrete",
+   "FRPConfinedConcrete02": "OPS_FRPConfinedConcrete02",
+   "Fatigue": "OPS_FatigueMaterial",
+   "FlagShape": "OPS_FlagShapeMaterial",
+   "FrictionSpringDamper": "OPS_FrictionSpringDamper",
+   "GMG_CyclicReinforcedConcrete": "OPS_GMG_CyclicReinforcedConcrete",
+   "GNG": "OPS_GNGMaterial",
+   "GPCConcrete01": "OPS_GPCConcrete01",
+   "Hardening": "OPS_HardeningMaterial",
+   "HertzDamp": "OPS_Hertzdamp",
+   "Hertzdamp": "OPS_Hertzdamp",
+   "HookGap": "OPS_HookGap",
+   "HyperbolicGapMaterial": "OPS_HyperbolicGapMaterial",
+   "Hysteretic": "OPS_HystereticMaterial",
+   "HystereticAsym": "OPS_HystereticAsym",
+   "HystereticPoly": "OPS_HystereticPoly",
+   "HystereticSM": "OPS_HystereticSMMaterial",
+   "HystereticSmooth": "OPS_HystereticSmooth",
+   "IMKBilin": "OPS_IMKBilin",
+   "IMKPeakOriented": "OPS_IMKPeakOriented",
+   "IMKPinching": "OPS_IMKPinching",
+   "Impact": "OPS_ImpactMaterial",
+   "ImpactMaterial": "OPS_ImpactMaterial",
+   "InitStrain": "OPS_InitStrainMaterial",
+   "InitStrainMaterial": "OPS_InitStrainMaterial",
+   "InitStress": "OPS_InitStressMaterial",
+   "InitStressMaterial": "OPS_InitStressMaterial",
+   "JankowskiImpact": "OPS_JankowskiImpact",
+   "KikuchiAikenHDR": "OPS_KikuchiAikenHDR",
+   "KikuchiAikenLRB": "OPS_KikuchiAikenLRB",
+   "LimitState": "OPS_LimiStateMaterial",
+   "Masonry": "OPS_Masonry",
+   "Masonryt": "OPS_Masonryt",
+   "Maxwell": "OPS_Maxwell",
+   "MaxwellMaterial": "OPS_Maxwell",
+   "MinMax": "OPS_MinMaxMaterial",
+   "MinMaxMaterial": "OPS_MinMaxMaterial",
+   "ModIMKPeakOriented": "OPS_ModIMKPeakOriented",
+   "ModIMKPeakOriented02": "OPS_ModIMKPeakOriented02",
+   "ModIMKPinching": "OPS_ModIMKPinching",
+   "ModIMKPinching02": "OPS_ModIMKPinching02",
+   "MultiLinear": "OPS_MultiLinear",
+   "Multiplier": "OPS_MultiplierMaterial",
+   "OOHysteretic": "OPS_OOHystereticMaterial",
+   "OriginCentered": "OPS_OriginCentered",
+   "PYUCLA": "OPS_pyUCLA",
+   "Parallel": "OPS_ParallelMaterial",
+   "PathIndependent": "OPS_PathIndependentMaterial",
+   "Penalty": "OPS_PenaltyMaterial",
+   "Pinching4": "OPS_Pinching4Material",
+   "PinchingLimitStateMaterial": "OPS_PinchingLimitState",
+   "Pipe": "OPS_PipeMaterial",
+   "PyLiq1": "OPS_PyLiq1",
+   "PySimple1": "OPS_PySimple1",
+   "PySimple2": "OPS_PySimple2",
+   "QbSandCPT": "OPS_QbSandCPT",
+   "QzLiq1": "OPS_QzLiq1",
+   "QzSimple1": "OPS_QzSimple1",
+   "QzSimple2": "OPS_QzSimple2",
+   "RambergOsgood": "OPS_RambergOsgoodSteel",
+   "RambergOsgoodSteel": "OPS_RambergOsgoodSteel",
+   "Ratchet": "OPS_Ratchet",
+   "ReinforcingSteel": "OPS_ReinforcingSteel",
+   "ResilienceLow": "OPS_ResilienceLow",
+   "ResilienceMaterialHR": "OPS_ResilienceMaterialHR",
+   "Restrepo": "OPS_Dodd_Restrepo",
+   "SAWS": "OPS_SAWSMaterial",
+   "SAWSMaterial": "OPS_SAWSMaterial",
+   "SLModel": "OPS_SLModel",
+   "SMA": "OPS_SMAMaterial",
+   "SPSW02": "OPS_SPSW02",
+   "SelfCentering": "OPS_SelfCenteringMaterial",
+   "Series": "OPS_SeriesMaterial",
+   "ShearPanel": "OPS_ShearPanelMaterial",
+   "SimpleFracture": "OPS_SimpleFractureMaterial",
+   "SimpleFractureMaterial": "OPS_SimpleFractureMaterial",
+   "SmoothPSConcrete": "OPS_SmoothPSConcrete",
+   "StainlessECThermal": "OPS_StainlessECThermal",
+   "Steel01": "OPS_Steel01",
+   "Steel01Thermal": "OPS_Steel01Thermal",
+   "Steel02": "OPS_Steel02",
+   "Steel02Fatigue": "OPS_Steel02Fatigue",
+   "Steel02Thermal": "OPS_Steel02Thermal",
+   "Steel03": "OPS_Steel03",
+   "Steel2": "OPS_Steel2",
+   "Steel4": "OPS_Steel4",
+   "SteelBRB": "OPS_SteelBRB",
+   "SteelDRC": "OPS_SteelDRC",
+   "SteelECThermal": "OPS_SteelECThermal",
+   "SteelFractureDI": "OPS_SteelFractureDI",
+   "SteelMP": "OPS_SteelMP",
+   "SteelMPF": "OPS_SteelMPF",
+   "SteelZ01": "OPS_SteelZ01Material",
+   "SteelZ01Material": "OPS_SteelZ01Material",
+   "TDConcrete": "OPS_TDConcrete",
+   "TDConcreteEXP": "OPS_TDConcreteEXP",
+   "TDConcreteMC10": "OPS_TDConcreteMC10",
+   "TDConcreteMC10NL": "OPS_TDConcreteMC10NL",
+   "TDConcreteNL": "OPS_TDConcreteNL",
+   "TendonL01": "OPS_TendonL01Material",
+   "TendonL01Material": "OPS_TendonL01Material",
+   "TensionOnly": "OPS_TensionOnlyMaterial",
+   "Trilinwp": "OPS_Trilinwp",
+   "Trilinwp2": "OPS_Trilinwp2",
+   "TzLiq1": "OPS_TzLiq1",
+   "TzSandCPT": "OPS_TzSandCPT",
+   "TzSimple1": "OPS_TzSimple1",
+   "TzSimple2": "OPS_TzSimple2",
+   "UVCuniaxial": "OPS_UVCuniaxial",
+   "UniaxialJ2Plasticity": "OPS_UniaxialJ2Plasticity",
+   "ViscoelasticGap": "OPS_ViscoelasticGap",
+   "Viscous": "OPS_ViscousMaterial",
+   "ViscousDamper": "OPS_ViscousDamper",
+   "frictionSpringDamper": "OPS_FrictionSpringDamper",
+   "pyUCLA": "OPS_pyUCLA"
+  },
+  "xara": [
+   "APDFMD",
+   "APDMD",
+   "APDVFD",
+   "ASDConcrete1D",
+   "ASD_SMA_3K",
+   "AxialSp",
+   "AxialSpHD",
+   "BWBF",
+   "BWBN",
+   "BarSlip",
+   "Bilin",
+   "Bilin02",
+   "BilinMaterial",
+   "BilinearOilDamper",
+   "Bond",
+   "Bond_SP01",
+   "BoucWen",
+   "BoucWenMG",
+   "BoucWenOriginal",
+   "CFSSSWP",
+   "CFSWSWP",
+   "Cable",
+   "Cast",
+   "CastFuse",
+   "Concrete01",
+   "Concrete01WithSITC",
+   "Concrete02",
+   "Concrete02IS",
+   "Concrete02Thermal",
+   "Concrete04",
+   "Concrete06",
+   "Concrete07",
+   "ConcreteCM",
+   "ConcreteD",
+   "ConcreteECThermal",
+   "ConcreteL01",
+   "ConcreteL01Material",
+   "ConcreteSakaiKawashima",
+   "ConcreteZ01",
+   "ConcreteZ01Material",
+   "ConfinedConcrete",
+   "ConfinedConcrete01",
+   "Continuum",
+   "ContinuumWrapper",
+   "CoulombDamper",
+   "Creep",
+   "DRAIN",
+   "DamperMaterial",
+   "DegradingPinchedBW",
+   "DoddRestr",
+   "DoddRestrepo",
+   "Dodd_Restrepo",
+   "ENT",
+   "Elastic",
+   "Elastic2",
+   "ElasticBilin",
+   "ElasticBilinear",
+   "ElasticMultiLinear",
+   "ElasticPP",
+   "ElasticPPGap",
+   "ElasticPowerFunc",
+   "ElasticThermal",
+   "FRCC",
+   "FRPConfinedConcrete",
+   "FRPConfinedConcrete02",
+   "Fatigue",
+   "FedeasUniaxialDamage",
+   "GMG_CyclicReinforcedConcrete",
+   "GNG",
+   "Hardening",
+   "Hardening2",
+   "HoehlerStanton",
+   "HookGap",
+   "HyperbolicGapMaterial",
+   "Hysteretic",
+   "HystereticAsym",
+   "HystereticPoly",
+   "HystereticSMMaterial",
+   "HystereticSmooth",
+   "IMKBilin",
+   "IMKPeakOriented",
+   "IMKPinching",
+   "Impact",
+   "ImpactMaterial",
+   "InitStrain",
+   "InitStrainMaterial",
+   "InitStress",
+   "InitStressMaterial",
+   "InitialStrain",
+   "InitialStress",
+   "JankowskiImpact",
+   "KikuchiAikenHDR",
+   "KikuchiAikenLRB",
+   "Masonry",
+   "Masonryt",
+   "Maxwell",
+   "MaxwellMaterial",
+   "MinMax",
+   "MinMaxMaterial",
+   "ModIMKPeakOriented",
+   "ModIMKPeakOriented02",
+   "ModIMKPinching",
+   "ModIMKPinching02",
+   "MultiLinear",
+   "OOHysteretic",
+   "OriginCentered",
+   "PYUCLA",
+   "Parallel",
+   "Penalty",
+   "Pinching4",
+   "PinchingLimitState",
+   "PinchingLimitStateMaterial",
+   "PlateBearingConnectionThermal",
+   "PySimple3",
+   "RambergOsgood",
+   "RambergOsgoodSteel",
+   "Ratchet",
+   "ReinforcingSteel",
+   "ResilienceLow",
+   "ResilienceMaterialHR",
+   "Restrepo",
+   "SAWS",
+   "SAWSMaterial",
+   "SLModel",
+   "SMA",
+   "SPSW02",
+   "Series",
+   "ShearPanel",
+   "SimpleFracture",
+   "SimpleFractureMaterial",
+   "StainlessECThermal",
+   "Steel",
+   "Steel01",
+   "Steel01Thermal",
+   "Steel02",
+   "Steel02Fatigue",
+   "Steel02Thermal",
+   "Steel03",
+   "Steel2",
+   "Steel4",
+   "SteelBRB",
+   "SteelECThermal",
+   "SteelFractureDI",
+   "SteelMPF",
+   "SteelZ01",
+   "SteelZ01Material",
+   "TDConcrete",
+   "TDConcreteEXP",
+   "TDConcreteMC10",
+   "TDConcreteMC10NL",
+   "TendonL01",
+   "TendonL01Material",
+   "Trilinwp",
+   "Trilinwp2",
+   "UVCuniaxial",
+   "UniaxialDamage",
+   "UniaxialJ2Plasticity",
+   "ViscoelasticGap",
+   "Viscous",
+   "ViscousDamper",
+   "pyUCLA"
+  ]
+ }
+}

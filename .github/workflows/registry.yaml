@@ -1,0 +1,53 @@
+name: Registry probes
+
+# Asks each backend which uniaxial material, nD material and element names it
+# accepts (tools/registry/probe.py, one process per name) and uploads the
+# results, which tools/registry/build.py turns into docs/opensees_registry.csv.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/registry/**'
+      - '.github/workflows/registry.yaml'
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: openseespy
+            python-version: '3.12'  # openseespy's Windows build loads only on 3.12
+          - backend: opensees
+            python-version: '3.13'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install openseespy
+        if: matrix.backend == 'openseespy'
+        run: pip install "openseespy==3.8.0.0"
+      - name: Install opensees
+        if: matrix.backend == 'opensees'
+        # opensees 0.1.31 is the last release with a Windows wheel; its DLL
+        # needs the Intel runtimes from before 2026 (mkl_rt.2.dll).
+        run: pip install "opensees==0.1.31" "mkl<2026" "intel-fortran-rt<2026" "intel-cmplr-lib-rt<2026" "intel-openmp<2026"
+      - name: Put the Intel runtime on PATH
+        if: matrix.backend == 'opensees'
+        shell: pwsh
+        run: Add-Content $env:GITHUB_PATH "$env:pythonLocation\Library\bin"
+      - name: Probe
+        run: python tools/registry/probe.py ${{ matrix.backend }} probe_${{ matrix.backend }}.json --workers 4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: probe-${{ matrix.backend }}
+          path: probe_${{ matrix.backend }}.json

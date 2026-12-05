@@ -988,3 +988,489 @@ class SFIMVLEM3DDensity(ElementBase):
         if getattr(self, 'mats') is not None:
             self._parameters += ['-mat', *self.mats]
         self.to_process(osi)
+
+
+class ASDShellQ4(ElementBase):
+    """
+    The ASDShellQ4 Element Class
+
+    This command is used to construct an ASDShellQ4 element object, a four-node general-purpose shell element with
+    six degrees of freedom per node, based on a mixed-interpolation (MITC) formulation with an optional enhanced
+    assumed strain (EAS) membrane field. Optionally the element can use a corotational formulation for large
+    displacements.
+
+    """
+    op_type = 'ASDShellQ4'
+
+    def __init__(self, osi, ele_nodes, sec, corotational=False, no_eas=False, drilling_stab=None, drilling_nl=False, local_x=None):
+        """
+        Initial method for ASDShellQ4
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        sec: obj
+            Object of a previously-defined section (e.g. ElasticMembranePlateSection, PlateFiber or
+            LayeredShell)
+        corotational: bool, optional
+            If True use the corotational formulation (flag ``-corotational``)
+        no_eas: bool, optional
+            If True disable the enhanced assumed strain field (flag ``-noeas``)
+        drilling_stab: float, optional
+            Drilling stabilization parameter in the range 0 to 1 (flag ``-drillingStab``), mutually exclusive
+            with drilling_nl
+        drilling_nl: bool, optional
+            If True use the non-linear drilling DOF formulation (flag ``-drillingNL``)
+        local_x: list, optional
+            Components of the vector defining the local x axis (flag ``-local``)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> sec = o3.section.ElasticMembranePlateSection(osi, e_mod=3.0e7, nu=0.2, h=0.2, rho=0.0)
+        >>> o3.element.ASDShellQ4(osi, ele_nodes=ele_nodes, sec=sec)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.sec = sec
+        self.corotational = corotational
+        self.no_eas = no_eas
+        self.drilling_stab = None if drilling_stab is None else float(drilling_stab)
+        self.drilling_nl = drilling_nl
+        self.local_x = None if local_x is None else [float(x) for x in local_x]
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.sec.tag]
+        if self.corotational:
+            self._parameters.append('-corotational')
+        if self.no_eas:
+            self._parameters.append('-noeas')
+        if self.drilling_stab is not None:
+            self._parameters += ['-drillingStab', self.drilling_stab]
+        if self.drilling_nl:
+            self._parameters.append('-drillingNL')
+        if self.local_x is not None:
+            self._parameters += ['-local', *self.local_x]
+        self.to_process(osi)
+
+class ShellMITC4Thermal(ElementBase):
+    """
+    The ShellMITC4Thermal Element Class
+
+    This command is used to construct a ShellMITC4Thermal element object, a four-node MITC4 shell element that can
+    carry thermal actions (ShellThermalAction / NodalThermalAction loads) for fire analysis.
+
+    """
+    op_type = 'ShellMITC4Thermal'
+
+    def __init__(self, osi, ele_nodes, sec):
+        """
+        Initial method for ShellMITC4Thermal
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        sec: obj
+            Object of a previously-defined section (e.g. ElasticMembranePlateSection or a layered shell section)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> sec = o3.section.ElasticMembranePlateSection(osi, e_mod=3.0e7, nu=0.2, h=0.2, rho=0.0)
+        >>> o3.element.ShellMITC4Thermal(osi, ele_nodes=ele_nodes, sec=sec)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.sec = sec
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.sec.tag]
+        self.to_process(osi)
+
+class ShellNLDKGQThermal(ElementBase):
+    """
+    The ShellNLDKGQThermal Element Class
+
+    This command is used to construct a ShellNLDKGQThermal element object, a four-node geometrically non-linear
+    quadrilateral shell element based on the DKGQ formulation that can carry thermal actions.
+
+    """
+    op_type = 'ShellNLDKGQThermal'
+
+    def __init__(self, osi, ele_nodes, sec):
+        """
+        Initial method for ShellNLDKGQThermal
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        sec: obj
+            Object of a previously-defined section (e.g. ElasticMembranePlateSection or a layered shell section)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> sec = o3.section.ElasticMembranePlateSection(osi, e_mod=3.0e7, nu=0.2, h=0.2, rho=0.0)
+        >>> o3.element.ShellNLDKGQThermal(osi, ele_nodes=ele_nodes, sec=sec)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.sec = sec
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.sec.tag]
+        self.to_process(osi)
+
+class Quad3d(ElementBase):
+    """
+    The Quad3d Element Class
+
+    This command is used to construct a FourNodeQuad3d element object, a four-node bilinear isoparametric
+    quadrilateral element for use in a three-dimensional model in which nodes have three translational degrees of
+    freedom (ndm=3, ndf=3).
+
+    """
+    op_type = 'Quad3d'
+
+    def __init__(self, osi, ele_nodes, thick, otype, mat, pressure=0.0, rho=0.0, b1=0.0, b2=0.0):
+        """
+        Initial method for Quad3d
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        thick: float
+            Element thickness
+        otype: str
+            String representing material behavior. The type parameter can be either ``'PlaneStrain'`` or
+            ``'PlaneStress'``
+        mat: obj
+            Object of ndmaterial
+        pressure: float, optional
+            Surface pressure (optional, default = 0.0)
+        rho: float, optional
+            Element mass density (per unit volume) from which a lumped element mass matrix is computed
+            (optional, default=0.0)
+        b1: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+        b2: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=3)
+        >>> mat = o3.nd_material.ElasticIsotropic(osi, 3.0e7, 0.3)
+        >>> coords = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.Quad3d(osi, ele_nodes=ele_nodes, thick=1.0, otype='PlaneStrain', mat=mat)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.thick = float(thick)
+        self.otype = otype
+        self.mat = mat
+        self.pressure = float(pressure)
+        self.rho = float(rho)
+        self.b1 = float(b1)
+        self.b2 = float(b2)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.thick, self.otype, self.mat.tag, self.pressure, self.rho, self.b1, self.b2]
+        self.to_process(osi)
+
+class Quad8n(ElementBase):
+    """
+    The Quad8n Element Class
+
+    This command is used to construct an eight-node quadrilateral (EightNodeQuad) element object with a quadratic
+    isoparametric formulation.
+
+    """
+    op_type = 'quad8n'
+
+    def __init__(self, osi, ele_nodes, thick, otype, mat, pressure=0.0, rho=0.0, b1=0.0, b2=0.0):
+        """
+        Initial method for Quad8n
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of eight element nodes: four corner nodes in counter-clockwise order followed by the four
+            mid-side nodes (node 5 between nodes 1-2, node 6 between 2-3, node 7 between 3-4 and node 8 between
+            4-1)
+        thick: float
+            Element thickness
+        otype: str
+            String representing material behavior. The type parameter can be either ``'PlaneStrain'`` or
+            ``'PlaneStress'``
+        mat: obj
+            Object of ndmaterial
+        pressure: float, optional
+            Surface pressure (optional, default = 0.0)
+        rho: float, optional
+            Element mass density (per unit volume) from which a lumped element mass matrix is computed
+            (optional, default=0.0)
+        b1: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+        b2: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> mat = o3.nd_material.ElasticIsotropic(osi, 3.0e7, 0.3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.Quad8n(osi, ele_nodes=ele_nodes, thick=1.0, otype='PlaneStrain', mat=mat)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.thick = float(thick)
+        self.otype = otype
+        self.mat = mat
+        self.pressure = float(pressure)
+        self.rho = float(rho)
+        self.b1 = float(b1)
+        self.b2 = float(b2)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.thick, self.otype, self.mat.tag, self.pressure, self.rho, self.b1, self.b2]
+        self.to_process(osi)
+
+class Quad9n(ElementBase):
+    """
+    The Quad9n Element Class
+
+    This command is used to construct a nine-node quadrilateral (NineNodeQuad) element object with a quadratic
+    isoparametric formulation.
+
+    """
+    op_type = 'quad9n'
+
+    def __init__(self, osi, ele_nodes, thick, otype, mat, pressure=0.0, rho=0.0, b1=0.0, b2=0.0):
+        """
+        Initial method for Quad9n
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of nine element nodes: four corner nodes in counter-clockwise order, the four mid-side nodes
+            (node 5 between nodes 1-2, node 6 between 2-3, node 7 between 3-4 and node 8 between 4-1) and the
+            center node
+        thick: float
+            Element thickness
+        otype: str
+            String representing material behavior. The type parameter can be either ``'PlaneStrain'`` or
+            ``'PlaneStress'``
+        mat: obj
+            Object of ndmaterial
+        pressure: float, optional
+            Surface pressure (optional, default = 0.0)
+        rho: float, optional
+            Element mass density (per unit volume) from which a lumped element mass matrix is computed
+            (optional, default=0.0)
+        b1: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+        b2: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> mat = o3.nd_material.ElasticIsotropic(osi, 3.0e7, 0.3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5], [0.5, 0.5]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.Quad9n(osi, ele_nodes=ele_nodes, thick=1.0, otype='PlaneStrain', mat=mat)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.thick = float(thick)
+        self.otype = otype
+        self.mat = mat
+        self.pressure = float(pressure)
+        self.rho = float(rho)
+        self.b1 = float(b1)
+        self.b2 = float(b2)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.thick, self.otype, self.mat.tag, self.pressure, self.rho, self.b1, self.b2]
+        self.to_process(osi)
+
+class QuadWithSensitivity(ElementBase):
+    """
+    The QuadWithSensitivity Element Class
+
+    This command is used to construct a FourNodeQuadWithSensitivity element object, a four-node bilinear
+    isoparametric quadrilateral element that supports sensitivity analysis.
+
+    """
+    op_type = 'quadWithSensitivity'
+
+    def __init__(self, osi, ele_nodes, thick, otype, mat, pressure=0.0, rho=0.0, b1=0.0, b2=0.0):
+        """
+        Initial method for QuadWithSensitivity
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        thick: float
+            Element thickness
+        otype: str
+            String representing material behavior. The type parameter can be either ``'PlaneStrain'`` or
+            ``'PlaneStress'``
+        mat: obj
+            Object of ndmaterial
+        pressure: float, optional
+            Surface pressure (optional, default = 0.0)
+        rho: float, optional
+            Element mass density (per unit volume) from which a lumped element mass matrix is computed
+            (optional, default=0.0)
+        b1: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+        b2: float, optional
+            Constant body forces defined in the domain (optional, default=0.0)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> mat = o3.nd_material.ElasticIsotropic(osi, 3.0e7, 0.3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.QuadWithSensitivity(osi, ele_nodes=ele_nodes, thick=1.0, otype='PlaneStrain', mat=mat)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.thick = float(thick)
+        self.otype = otype
+        self.mat = mat
+        self.pressure = float(pressure)
+        self.rho = float(rho)
+        self.b1 = float(b1)
+        self.b2 = float(b2)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.thick, self.otype, self.mat.tag, self.pressure, self.rho, self.b1, self.b2]
+        self.to_process(osi)
+
+class NineNodeQuad(ElementBase):
+    """
+    The NineNodeQuad Element Class
+
+    This command is used to construct a nine-node mixed quadrilateral (NineNodeMixedQuad) element object. In
+    OpenSees the names nineNodeQuad and nineNodeMixedQuad are both parsed by the same function.
+
+    """
+    op_type = 'nineNodeQuad'
+
+    def __init__(self, osi, ele_nodes, mat):
+        """
+        Initial method for NineNodeQuad
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of nine element nodes: four corner nodes, four mid-side nodes and the center node
+        mat: obj
+            Object of ndmaterial
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> mat = o3.nd_material.ElasticIsotropic(osi, 3.0e7, 0.3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5], [0.5, 0.5]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.NineNodeQuad(osi, ele_nodes=ele_nodes, mat=mat)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.mat = mat
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.mat.tag]
+        self.to_process(osi)
+
+class Quad4FiberOverlay(ElementBase):
+    """
+    The Quad4FiberOverlay Element Class
+
+    This command is used to construct a Quad4FiberOverlay element object, a fiber embedded in a four-node
+    quadrilateral host element (written by M. Chiaramonte, P. Arduino, P. Mackenzie-Helnwein, University of
+    Washington).
+
+    """
+    op_type = 'Quad4FiberOverlay'
+
+    def __init__(self, osi, ele_nodes, mat, area_fiber, beta1, beta2):
+        """
+        Initial method for Quad4FiberOverlay
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes in counter-clockwise order
+        mat: obj
+            Object of a uniaxial material
+        area_fiber: float
+            Cross-section area of the fiber
+        beta1: float
+            Fiber start point: integer part is the quad side (1 to 4), fractional part is the position along
+            that side (0 <= beta < 5)
+        beta2: float
+            Fiber end point: same definition as beta1, must be on a different side
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> mat = o3.uniaxial_material.Elastic(osi, 2.0e8)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
+        >>> o3.element.Quad4FiberOverlay(osi, ele_nodes=ele_nodes, mat=mat, area_fiber=0.001, beta1=1.5, beta2=3.5)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.mat = mat
+        self.area_fiber = float(area_fiber)
+        self.beta1 = float(beta1)
+        self.beta2 = float(beta2)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.mat.tag, self.area_fiber, self.beta1, self.beta2]
+        self.to_process(osi)

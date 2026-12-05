@@ -100,17 +100,15 @@ class SAniSandMS(NDMaterialBase):
         self.den = float(den)
         self.int_scheme = int(int_scheme)
         self.tan_type = int(tan_type)
-        dep_jaco_type = 1
+        dep_jaco_type = 1  # the parser reads IntScheme TanType JacoType TolF TolR after rho
         self.tol_f = float(tol_f)
         self.tol_r = float(tol_r)
-        dep_fabric_flag = 1
-        dep_flow_flag = 1
         if osi is not None:
             osi.n_mat += 1
             self._tag = osi.n_mat
         self._parameters = [self.op_type, self._tag, self.g0, self.nu, self.e_init, self.m_c, self.c_c, self.lambda_c,
                             self.e_0, self.ksi, self.p_atm, self.m_yield, self.h_0, self.c_h, self.n_b, self.a_0,
-                            self.n_d, self.zeta, self.mu0, self.beta, self.den, dep_fabric_flag, dep_flow_flag,
+                            self.n_d, self.zeta, self.mu0, self.beta, self.den,
                             self.int_scheme, self.tan_type, dep_jaco_type,
                             self.tol_f, self.tol_r]
         if osi is None:

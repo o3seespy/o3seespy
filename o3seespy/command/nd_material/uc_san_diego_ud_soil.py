@@ -18,7 +18,7 @@ class FluidSolidPorous(NDMaterialBase):
         Parameters
         ----------
         osi: o3seespy.OpenSeesInstance
-        nd: float
+        nd: int
             Number of dimensions, 2 for plane-strain, and 3 for 3d analysis.
         soil_mat: obj
             The material number for the solid phase material (previously defined).
@@ -31,7 +31,7 @@ class FluidSolidPorous(NDMaterialBase):
             units)
         """
         self.osi = osi
-        self.nd = float(nd)
+        self.nd = int(nd)
         self.soil_mat = soil_mat
         self.combined_bulk_modul = float(combined_bulk_modul)
         self.pa = float(pa)

@@ -153,11 +153,11 @@ class Joint2D(ElementBase):
     mid-points. The midpoints of the parallelogram are referred to as external nodes. These nodes are the only
     analysis components that connect the joint element to the surrounding structure.
 
-
+    Requires ndm=2 and ndf=3.
     """
     op_type = 'Joint2D'
 
-    def __init__(self, osi, ele_nodes, mat1, mat2, mat3, mat4, mat_c, lrg_dsp, dmg, dmg_vals=None):
+    def __init__(self, osi, ele_nodes, mat_c, lrg_dsp=0, mat1=None, mat2=None, mat3=None, mat4=None, dmg=None):
         """
         Initial method for Joint2D
 
@@ -166,56 +166,241 @@ class Joint2D(ElementBase):
         osi: o3seespy.OpenSeesInstance
         ele_nodes: list
             A list of five element nodes = ``[nd1,nd2,nd3,nd4,ndc]``. ``ndc`` is the central node of beam-column joint.
-            (the object ``ndc`` is used to generate the internal node, thus, the node should not exist in the domain or be used by
-            any other node)
-        mat1: int
-            Uniaxial material object for interface rotational spring at node 1. use a zero object to indicate the case
-            that a beam-column element is rigidly framed to the joint.
-        mat2: int
-            Uniaxial material object for interface rotational spring at node 2. use a zero object to indicate the case
-            that a beam-column element is rigidly framed to the joint.
-        mat3: int
-            Uniaxial material object for interface rotational spring at node 3. use a zero object to indicate the case
-            that a beam-column element is rigidly framed to the joint.
-        mat4: int
-            Uniaxial material object for interface rotational spring at node 4. use a zero object to indicate the case
-            that a beam-column element is rigidly framed to the joint.
-        mat_c: int
+            (the object ``ndc`` is used to generate the internal node, thus, the node should not exist in the domain or
+            be used by any other node, create it with ``build=0``). The mid-points of nd1-nd3 and nd2-nd4 must coincide.
+        mat_c: obj
             Uniaxial material object for rotational spring of the central node that describes shear panel behavior
-        lrg_dsp: obj
+        lrg_dsp: int, optional
             An integer indicating the flag for considering large deformations: * ``0`` - for small deformations and
             constant geometry * ``1`` - for large deformations and time varying geometry * ``2`` - for large deformations
             ,time varying geometry and length correction
-        dmg: obj
-            Damage model object
-        dmg1dmg2dmg3dmg4dmg_c: None, optional
-
+        mat1: obj, optional
+            Uniaxial material object for interface rotational spring at node 1. None indicates that a beam-column
+            element is rigidly framed to the joint (if any of ``mat1`` to ``mat4`` is given then the others default
+            to rigid).
+        mat2: obj, optional
+            Uniaxial material object for interface rotational spring at node 2.
+        mat3: obj, optional
+            Uniaxial material object for interface rotational spring at node 3.
+        mat4: obj, optional
+            Uniaxial material object for interface rotational spring at node 4.
+        dmg: list, optional
+            Damage model objects (or integer tags), only the central panel damage model if no interface springs are
+            given, otherwise ``[dmg1, dmg2, dmg3, dmg4, dmg_c]``
 
         Examples
         --------
         >>> import o3seespy as o3
-        >>> # Example is currently not working
-        >>> osi = o3.OpenSeesInstance(ndm=2)
-        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]]
-        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(len(coords))]
-        >>> o3.element.Joint2D(osi, ele_nodes=ele_nodes, mat1=1, mat2=1, mat3=1, mat4=1, mat_c=1, lrg_dsp='', dmg='', dmg1dmg2dmg3dmg4dmg_c=1)
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=3)
+        >>> coords = [[0, 0.5], [0.5, 0], [1, 0.5], [0.5, 1]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(4)]
+        >>> ele_nodes.append(o3.node.Node(osi, 0.5, 0.5, build=0))  # internal node must not exist in the domain
+        >>> mat_c = o3.uniaxial_material.Elastic(osi, e_mod=1.0e5)
+        >>> o3.element.Joint2D(osi, ele_nodes=ele_nodes, mat_c=mat_c, lrg_dsp=0)
         """
         self.osi = osi
         self.ele_node_tags = [x.tag for x in ele_nodes]
         self.ele_nodes = ele_nodes
-        self.mat1 = int(mat1)
-        self.mat2 = int(mat2)
-        self.mat3 = int(mat3)
-        self.mat4 = int(mat4)
-        self.mat_c = int(mat_c)
-        self.lrg_dsp = lrg_dsp
+        self.mat_c = mat_c
+        self.lrg_dsp = int(lrg_dsp)
+        self.mat1 = mat1
+        self.mat2 = mat2
+        self.mat3 = mat3
+        self.mat4 = mat4
         self.dmg = dmg
-        self.dmg_vals = dmg_vals
         osi.n_ele += 1
         self._tag = osi.n_ele
-        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.mat1, self.mat2, self.mat3, self.mat4, self.mat_c, self.lrg_dsp.tag]
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags]
+        if mat1 is None and mat2 is None and mat3 is None and mat4 is None:
+            self._parameters += [self.mat_c.tag, self.lrg_dsp]
+        else:
+            mat_tags = [0 if x is None else x.tag for x in (mat1, mat2, mat3, mat4)]
+            self._parameters += [*mat_tags, self.mat_c.tag, self.lrg_dsp]
         if self.dmg is not None:
-            self._parameters += ['-damage', self.dmg.tag]
-        if getattr(self, 'dmg_vals') is not None:
-            self._parameters += ['-damage', self.dmg_vals]
-        self.to_process(osi)
+            self._parameters += ['-damage', *[getattr(x, 'tag', x) for x in self.dmg]]
+        if osi is None:
+            self.built = 0
+        if osi is not None:
+            self.to_process(osi)
+
+
+class Joint3D(ElementBase):
+    """
+    The Joint3D Element Class
+
+    This command is used to construct a three-dimensional beam-column-joint element object. The joint is idealized as
+    a shear block with three rotational springs (about the x, y and z axes) and the adjacent elements are connected
+    to its mid-points. The central node is generated internally.
+
+    Requires ndm=3 and ndf=6.
+    """
+    op_type = 'Joint3D'
+
+    def __init__(self, osi, ele_nodes, mat_x, mat_y, mat_z, lrg_dsp=0):
+        """
+        Initial method for Joint3D
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of seven element nodes = ``[nd1,nd2,nd3,nd4,nd5,nd6,ndc]``. ``ndc`` is the central node of the joint
+            (the object ``ndc`` is used to generate the internal node, thus, the node should not exist in the domain,
+            create it with ``build=0``). The mid-points of nd1-nd2, nd3-nd4 and nd5-nd6 must coincide.
+        mat_x: obj
+            Uniaxial material object for the rotational spring about the x axis
+        mat_y: obj
+            Uniaxial material object for the rotational spring about the y axis
+        mat_z: obj
+            Uniaxial material object for the rotational spring about the z axis
+        lrg_dsp: int, optional
+            Flag for considering large deformations (0 - small deformations, default)
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> coords = [[-0.5, 0, 0], [0.5, 0, 0], [0, -0.5, 0], [0, 0.5, 0], [0, 0, -0.5], [0, 0, 0.5]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(6)]
+        >>> ele_nodes.append(o3.node.Node(osi, 0.0, 0.0, 0.0, build=0))  # internal node must not exist in the domain
+        >>> mats = [o3.uniaxial_material.Elastic(osi, e_mod=1.0e5) for x in range(3)]
+        >>> o3.element.Joint3D(osi, ele_nodes, *mats, lrg_dsp=0)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.mat_x = mat_x
+        self.mat_y = mat_y
+        self.mat_z = mat_z
+        self.lrg_dsp = int(lrg_dsp)
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.mat_x.tag, self.mat_y.tag,
+                            self.mat_z.tag, self.lrg_dsp]
+        if osi is None:
+            self.built = 0
+        if osi is not None:
+            self.to_process(osi)
+
+
+Joint3d = Joint3D
+
+
+class LehighJoint2D(ElementBase):
+    """
+    The LehighJoint2D Element Class
+
+    This command is used to construct a two-dimensional beam-column-joint element object with nine uniaxial
+    springs (a Lehigh University beam-column joint). Requires ndm=2 and ndf=3.
+    """
+    op_type = 'LehighJoint2D'
+
+    def __init__(self, osi, ele_nodes, mat1, mat2, mat3, mat4, mat5, mat6, mat7, mat8, mat9):
+        """
+        Initial method for LehighJoint2D
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of four element nodes
+        mat1: obj
+            Uniaxial material object for the first spring
+        mat2: obj
+            Uniaxial material object for the second spring
+        mat3: obj
+            Uniaxial material object for the third spring
+        mat4: obj
+            Uniaxial material object for the fourth spring
+        mat5: obj
+            Uniaxial material object for the fifth spring
+        mat6: obj
+            Uniaxial material object for the sixth spring
+        mat7: obj
+            Uniaxial material object for the seventh spring
+        mat8: obj
+            Uniaxial material object for the eighth spring
+        mat9: obj
+            Uniaxial material object for the ninth spring
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=3)
+        >>> coords = [[0, 0], [1, 0], [1, 1], [0, 1]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(4)]
+        >>> mats = [o3.uniaxial_material.Elastic(osi, e_mod=1.0e5) for x in range(9)]
+        >>> o3.element.LehighJoint2D(osi, ele_nodes, *mats)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.mat1 = mat1
+        self.mat2 = mat2
+        self.mat3 = mat3
+        self.mat4 = mat4
+        self.mat5 = mat5
+        self.mat6 = mat6
+        self.mat7 = mat7
+        self.mat8 = mat8
+        self.mat9 = mat9
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, self.mat1.tag, self.mat2.tag, self.mat3.tag,
+                            self.mat4.tag, self.mat5.tag, self.mat6.tag, self.mat7.tag, self.mat8.tag, self.mat9.tag]
+        if osi is None:
+            self.built = 0
+        if osi is not None:
+            self.to_process(osi)
+
+
+LehighJoint2d = LehighJoint2D
+
+
+class Inno3DPnPJoint(ElementBase):
+    """
+    The Inno3DPnPJoint Element Class
+
+    This command is used to construct a three-dimensional beam-column-joint element object with 32 uniaxial
+    springs (Inno3DPnP joint). Requires ndm=3 and ndf=6.
+    """
+    op_type = 'Inno3DPnPJoint'
+
+    def __init__(self, osi, ele_nodes, mats):
+        """
+        Initial method for Inno3DPnPJoint
+
+        Parameters
+        ----------
+        osi: o3seespy.OpenSeesInstance
+        ele_nodes: list
+            A list of five element nodes. Nodes 1, 5 and 3 and nodes 2, 5 and 4 must be colinear, node 5 must be at the
+            centre of the column face and the vector 1-3 must be perpendicular to the vector 2-4.
+        mats: list
+            A list of 32 uniaxial material objects
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=3, ndf=6)
+        >>> coords = [[0, 0, 0.5], [0.5, 0, 0], [0, 0, -0.5], [-0.5, 0, 0], [0, 0, 0]]
+        >>> ele_nodes = [o3.node.Node(osi, *coords[x]) for x in range(5)]
+        >>> mats = [o3.uniaxial_material.Elastic(osi, e_mod=1.0e5) for x in range(32)]
+        >>> o3.element.Inno3DPnPJoint(osi, ele_nodes, mats)
+        """
+        self.osi = osi
+        self.ele_node_tags = [x.tag for x in ele_nodes]
+        self.ele_nodes = ele_nodes
+        self.mats = mats
+        if len(self.mats) != 32:
+            raise ValueError(f'mats must contain 32 uniaxial materials, not {len(self.mats)}')
+        osi.n_ele += 1
+        self._tag = osi.n_ele
+        self._parameters = [self.op_type, self._tag, *self.ele_node_tags, *[x.tag for x in self.mats]]
+        if osi is None:
+            self.built = 0
+        if osi is not None:
+            self.to_process(osi)
+
+
+Inno3dpnpjoint = Inno3DPnPJoint

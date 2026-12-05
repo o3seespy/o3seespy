@@ -63,7 +63,7 @@ def system(osi, compressible=False, mumps=False):
 
 
 def test(osi, tolv, tolp, tolrv, tolrp, tolrelv, tolrelp, max_iter, maxincr, p_flag=0, n_type=2):
-    """
+    r"""
     Create a PFEM test, which check both increments and residual forvelocities and pressures.
 
     Parameters

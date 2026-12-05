@@ -41,10 +41,10 @@ class Linear2D(GeomTransfBase):
         osi.n_transformation += 1
         self._tag = osi.n_transformation
         self._parameters = [self.op_type, self._tag]
-        if getattr(self, 'd_i') is not None:
+        if self.d_i:  # an empty list means no offset
             self._parameters += ['-jntOffset', *self.d_i]
-        if getattr(self, 'd_j') is not None:
-            if getattr(self, 'd_i') is None:
+        if self.d_j:
+            if not self.d_i:
                 raise ValueError('Cannot set: d_j and not: d_i')
             self._parameters += [*self.d_j]
         self.to_process(osi)
@@ -96,10 +96,10 @@ class Linear3D(GeomTransfBase):
         osi.n_transformation += 1
         self._tag = osi.n_transformation
         self._parameters = [self.op_type, self._tag, *self.vecxz]
-        if getattr(self, 'd_i') is not None:
+        if self.d_i:  # an empty list means no offset
             self._parameters += ['-jntOffset', *self.d_i]
-        if getattr(self, 'd_j') is not None:
-            if getattr(self, 'd_i') is None:
+        if self.d_j:
+            if not self.d_i:
                 raise ValueError('Cannot set: d_j and not: d_i')
             self._parameters += [*self.d_j]
         self.to_process(osi)
@@ -141,10 +141,10 @@ class PDelta2D(GeomTransfBase):
         osi.n_transformation += 1
         self._tag = osi.n_transformation
         self._parameters = [self.op_type, self._tag]
-        if getattr(self, 'd_i') is not None:
+        if self.d_i:  # an empty list means no offset
             self._parameters += ['-jntOffset', *self.d_i]
-        if getattr(self, 'd_j') is not None:
-            if getattr(self, 'd_i') is None:
+        if self.d_j:
+            if not self.d_i:
                 raise ValueError('Cannot set: d_j and not: d_i')
             self._parameters += [*self.d_j]
         self.to_process(osi)
@@ -196,10 +196,10 @@ class PDelta3D(GeomTransfBase):
         osi.n_transformation += 1
         self._tag = osi.n_transformation
         self._parameters = [self.op_type, self._tag, *self.vecxz]
-        if getattr(self, 'd_i') is not None:
+        if self.d_i:  # an empty list means no offset
             self._parameters += ['-jntOffset', *self.d_i]
-        if getattr(self, 'd_j') is not None:
-            if getattr(self, 'd_i') is None:
+        if self.d_j:
+            if not self.d_i:
                 raise ValueError('Cannot set: d_j and not: d_i')
             self._parameters += [*self.d_j]
         self.to_process(osi)
@@ -241,10 +241,10 @@ class Corotational2D(GeomTransfBase):
         osi.n_transformation += 1
         self._tag = osi.n_transformation
         self._parameters = [self.op_type, self._tag]
-        if getattr(self, 'd_i') is not None:
+        if self.d_i:  # an empty list means no offset
             self._parameters += ['-jntOffset', *self.d_i]
-        if getattr(self, 'd_j') is not None:
-            if getattr(self, 'd_i') is None:
+        if self.d_j:
+            if not self.d_i:
                 raise ValueError('Cannot set: d_j and not: d_i')
             self._parameters += [*self.d_j]
         self.to_process(osi)
