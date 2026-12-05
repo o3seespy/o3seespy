@@ -2,6 +2,8 @@
 # The opensees-backend CI job deselects these and runs the rest, so it fails
 # only if a test that works on that backend stops working. openseespy is the
 # reference backend.
+# Some tests corrupt the heap of the opensees backend: the next test in the same
+# worker then crashes when it wipes the model (Windows 0xc0000374).
 tests/commands/element/test_beam_column.py::test_beam_gt
 tests/commands/element/test_beam_column.py::test_component_element
 tests/commands/element/test_beam_column.py::test_curved_pipe
@@ -26,8 +28,9 @@ tests/commands/element/test_contact.py::test_quad_beam_embed_contact
 tests/commands/element/test_contact.py::test_simple_contact2d
 tests/commands/element/test_contact.py::test_simple_contact3d
 tests/commands/element/test_joint.py::test_lehigh_joint2d
-tests/commands/element/test_link.py::test_inerter
 tests/commands/element/test_link.py::test_linear_elastic_spring
+tests/commands/element/test_link.py::test_two_node_link_section
+tests/commands/element/test_misc.py::test_asd_absorbing_boundary3d
 tests/commands/element/test_misc.py::test_pile_toe3d
 tests/commands/element/test_misc.py::test_pml2d3
 tests/commands/element/test_misc.py::test_pml2d5
