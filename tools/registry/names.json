@@ -25,6 +25,36 @@
      "o3seespy/command/element/misc.py"
     ]
    ],
+   "ASDAbsorbingBoundary2D": [
+    [
+     "ASDAbsorbingBoundary2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDAbsorbingBoundary3D": [
+    [
+     "ASDAbsorbingBoundary3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDEmbeddedNodeElement": [
+    [
+     "ASDEmbeddedNodeElement",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "ASDShellQ4": [
+    [
+     "ASDShellQ4",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ASDShellT3": [
+    [
+     "ASDShellT3",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
    "ASI3D8": [
     [
      "ASI3D8",
@@ -43,9 +73,21 @@
      "o3seespy/command/element/contact.py"
     ]
    ],
+   "BeamContact2Dp": [
+    [
+     "BeamContact2Dp",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
    "BeamContact3D": [
     [
      "BeamContact3D",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamContact3Dp": [
+    [
+     "BeamContact3Dp",
      "o3seespy/command/element/contact.py"
     ]
    ],
@@ -55,16 +97,64 @@
      "o3seespy/command/element/contact.py"
     ]
    ],
+   "BeamEndContact3Dp": [
+    [
+     "BeamEndContact3Dp",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
+   "BeamGT": [
+    [
+     "BeamGT",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "Brick8FiberOverlay": [
+    [
+     "Brick8FiberOverlay",
+     "o3seespy/command/element/brick.py"
+    ]
+   ],
    "CatenaryCable": [
     [
      "CatenaryCable",
      "o3seespy/command/element/cable.py"
     ]
    ],
+   "CorotTruss2": [
+    [
+     "CorotTruss2",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "CorotTrussSection": [
+    [
+     "CorotTrussSection",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
    "CoupledZeroLength": [
     [
      "CoupledZeroLength",
      "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "CurvedPipe": [
+    [
+     "CurvedPipe",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "E_SFI": [
+    [
+     "ESFI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "E_SFI_MVLEM_3D": [
+    [
+     "ESFIMVLEM3D",
+     "o3seespy/command/element/beam_column.py"
     ]
    ],
    "ElasticTimoshenkoBeam": [
@@ -95,6 +185,24 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "FSIFluidBoundaryElement2D": [
+    [
+     "FSIFluidBoundaryElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "FSIFluidElement2D": [
+    [
+     "FSIFluidElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "FSIInterfaceElement2D": [
+    [
+     "FSIInterfaceElement2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
    "FourNodeTetrahedron": [
     [
      "FourNodeTetrahedron",
@@ -107,9 +215,27 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "InertiaTruss": [
+    [
+     "InertiaTruss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "Inno3DPnPJoint": [
+    [
+     "Inno3DPnPJoint",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
    "Joint2D": [
     [
      "Joint2D",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "Joint3D": [
+    [
+     "Joint3D",
      "o3seespy/command/element/joint.py"
     ]
    ],
@@ -126,6 +252,30 @@
    "LeadRubberX": [
     [
      "LeadRubberX",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "LehighJoint2D": [
+    [
+     "LehighJoint2D",
+     "o3seespy/command/element/joint.py"
+    ]
+   ],
+   "MEFI": [
+    [
+     "MEFI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "MINI": [
+    [
+     "MINI",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "MNS": [
+    [
+     "MNS",
      "o3seespy/command/element/bearing.py"
     ]
    ],
@@ -153,10 +303,40 @@
      "o3seespy/command/element/quadrilateral.py"
     ]
    ],
+   "MasonPan12": [
+    [
+     "MasonPan12",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "MasonPan3D": [
+    [
+     "MasonPan3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
    "ModElasticBeam2d": [
     [
      "ModElasticBeam2D",
      "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "ModElasticBeam3d": [
+    [
+     "ModElasticBeam3D",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "MultiFP2d": [
+    [
+     "MultiFP2d",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "N4BiaxialTruss": [
+    [
+     "N4BiaxialTruss",
+     "o3seespy/command/element/truss.py"
     ]
    ],
    "PFEMElementBubble": [
@@ -171,6 +351,78 @@
      "o3seespy/command/element/pfem.py"
     ]
    ],
+   "PML": [
+    [
+     "PML",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2DVISCOUS": [
+    [
+     "PML2DViscous",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_12": [
+    [
+     "PML2D12",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_3": [
+    [
+     "PML2D3",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML2D_5": [
+    [
+     "PML2D5",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PML3DVISCOUS": [
+    [
+     "PML3DViscous",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PY_Macro2D": [
+    [
+     "PYMacro2D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "PileToe3D": [
+    [
+     "PileToe3D",
+     "o3seespy/command/element/misc.py"
+    ]
+   ],
+   "Pipe": [
+    [
+     "Pipe",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "Quad3d": [
+    [
+     "Quad3d",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "Quad4FiberOverlay": [
+    [
+     "Quad4FiberOverlay",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "QuadBeamEmbedContact": [
+    [
+     "QuadBeamEmbedContact",
+     "o3seespy/command/element/contact.py"
+    ]
+   ],
    "RJWatsonEqsBearing": [
     [
      "RJWatsonEqsBearing2D",
@@ -179,6 +431,12 @@
     [
      "RJWatsonEqsBearing3D",
      "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "RockingBC": [
+    [
+     "RockingBC",
+     "o3seespy/command/element/misc.py"
     ]
    ],
    "SFI_MVLEM": [
@@ -247,6 +505,12 @@
      "o3seespy/command/element/quadrilateral.py"
     ]
    ],
+   "ShellMITC4Thermal": [
+    [
+     "ShellMITC4Thermal",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
    "ShellNL": [
     [
      "ShellNL",
@@ -259,10 +523,22 @@
      "o3seespy/command/element/quadrilateral.py"
     ]
    ],
+   "ShellNLDKGQThermal": [
+    [
+     "ShellNLDKGQThermal",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
    "ShellNLDKGT": [
     [
      "ShellNLDKGT",
      "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "ShellNLDKGTThermal": [
+    [
+     "ShellNLDKGTThermal",
+     "o3seespy/command/element/triangular.py"
     ]
    ],
    "SimpleContact2D": [
@@ -289,9 +565,27 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "TPB1D": [
+    [
+     "TPB1D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "TenNodeTetrahedron": [
+    [
+     "TenNodeTetrahedron",
+     "o3seespy/command/element/tetrahedron.py"
+    ]
+   ],
    "Tri31": [
     [
      "Tri31",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
+   "TriSurfaceLoad": [
+    [
+     "TriSurfaceLoad",
      "o3seespy/command/element/triangular.py"
     ]
    ],
@@ -301,9 +595,27 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "TripleFrictionPendulumX": [
+    [
+     "TripleFrictionPendulumX",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
    "Truss": [
     [
      "Truss",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "Truss2": [
+    [
+     "Truss2",
+     "o3seespy/command/element/truss.py"
+    ]
+   ],
+   "TrussSection": [
+    [
+     "TrussSection",
      "o3seespy/command/element/truss.py"
     ]
    ],
@@ -319,6 +631,18 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "actuator": [
+    [
+     "Actuator",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "adapter": [
+    [
+     "Adapter",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
    "bbarBrick": [
     [
      "BbarBrick",
@@ -329,6 +653,12 @@
     [
      "BbarBrickUP",
      "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "bbarBrickWithSensitivity": [
+    [
+     "BbarBrickWithSensitivity",
+     "o3seespy/command/element/brick.py"
     ]
    ],
    "bbarQuad": [
@@ -349,10 +679,28 @@
      "o3seespy/command/element/joint.py"
     ]
    ],
+   "beamWithHinges": [
+    [
+     "BeamWithHinges",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
    "brickUP": [
     [
      "BrickUP",
      "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "componentElement": [
+    [
+     "ComponentElement",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "corotActuator": [
+    [
+     "CorotActuator",
+     "o3seespy/command/element/link.py"
     ]
    ],
    "corotTruss": [
@@ -367,9 +715,51 @@
      "o3seespy/command/element/beam_column.py"
     ]
    ],
+   "dispBeamColumn3dID": [
+    [
+     "DispBeamColumn3dID",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnAsym": [
+    [
+     "DispBeamColumnAsym",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
    "dispBeamColumnInt": [
     [
      "DispBeamColumnInt",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnNL": [
+    [
+     "DispBeamColumnNL",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnThermal": [
+    [
+     "DispBeamColumnThermal",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnWarping": [
+    [
+     "DispBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "dispBeamColumnWithSensitivity": [
+    [
+     "DispBeamColumnWithSensitivity",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elastic2dGNL": [
+    [
+     "Elastic2dGNL",
      "o3seespy/command/element/beam_column.py"
     ]
    ],
@@ -383,6 +773,24 @@
      "o3seespy/command/element/beam_column.py"
     ]
    ],
+   "elasticBeamColumnWarping": [
+    [
+     "ElasticBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticForceBeamColumn": [
+    [
+     "ElasticForceBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "elasticForceBeamColumnWarping": [
+    [
+     "ElasticForceBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
    "elastomericBearingBoucWen": [
     [
      "ElastomericBearingBoucWen2D",
@@ -390,6 +798,12 @@
     ],
     [
      "ElastomericBearingBoucWen3D",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "elastomericBearingBoucWenMod": [
+    [
+     "ElastomericBearingBoucWenMod",
      "o3seespy/command/element/bearing.py"
     ]
    ],
@@ -403,10 +817,22 @@
      "o3seespy/command/element/bearing.py"
     ]
    ],
+   "elastomericBearingUFRP": [
+    [
+     "ElastomericBearingUFRP",
+     "o3seespy/command/element/bearing.py"
+    ]
+   ],
    "enhancedQuad": [
     [
      "EnhancedQuad",
      "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "fTruss": [
+    [
+     "FTruss",
+     "o3seespy/command/element/truss.py"
     ]
    ],
    "flatSliderBearing": [
@@ -425,10 +851,100 @@
      "o3seespy/command/element/beam_column.py"
     ]
    ],
+   "forceBeamColumnCBDI": [
+    [
+     "ForceBeamColumnCBDI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnCSBDI": [
+    [
+     "ForceBeamColumnCSBDI",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnThermal": [
+    [
+     "ForceBeamColumnThermal",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "forceBeamColumnWarping": [
+    [
+     "ForceBeamColumnWarping",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "genericClient": [
+    [
+     "GenericClient",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "genericCopy": [
+    [
+     "GenericCopy",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "gradientInelasticBeamColumn": [
+    [
+     "GradientInelasticBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS01": [
+    [
+     "Inelastic2dYS01",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS02": [
+    [
+     "Inelastic2dYS02",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inelastic2dYS03": [
+    [
+     "Inelastic2dYS03",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "inerter": [
+    [
+     "Inerter",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "linearElasticSpring": [
+    [
+     "LinearElasticSpring",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "mixedBeamColumn": [
+    [
+     "MixedBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "mixedBeamColumnAsym": [
+    [
+     "MixedBeamColumnAsym",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
    "multipleShearSpring": [
     [
      "MultipleShearSpring",
      "o3seespy/command/element/bearing.py"
+    ]
+   ],
+   "nineNodeQuad": [
+    [
+     "NineNodeQuad",
+     "o3seespy/command/element/quadrilateral.py"
     ]
    ],
    "nonlinearBeamColumn": [
@@ -443,10 +959,28 @@
      "o3seespy/command/element/quadrilateral.py"
     ]
    ],
+   "quad8n": [
+    [
+     "Quad8n",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
+   "quad9n": [
+    [
+     "Quad9n",
+     "o3seespy/command/element/quadrilateral.py"
+    ]
+   ],
    "quadUP": [
     [
      "QuadUP",
      "o3seespy/command/element/uc_san_diego_up.py"
+    ]
+   ],
+   "quadWithSensitivity": [
+    [
+     "QuadWithSensitivity",
+     "o3seespy/command/element/quadrilateral.py"
     ]
    ],
    "singleFPBearing": [
@@ -465,9 +999,27 @@
      "o3seespy/command/element/brick.py"
     ]
    ],
+   "timoshenkoBeamColumn": [
+    [
+     "TimoshenkoBeamColumn",
+     "o3seespy/command/element/beam_column.py"
+    ]
+   ],
+   "tri6n": [
+    [
+     "Tri6n",
+     "o3seespy/command/element/triangular.py"
+    ]
+   ],
    "twoNodeLink": [
     [
      "TwoNodeLink",
+     "o3seespy/command/element/link.py"
+    ]
+   ],
+   "twoNodeLinkSection": [
+    [
+     "TwoNodeLinkSection",
      "o3seespy/command/element/link.py"
     ]
    ],
@@ -486,6 +1038,12 @@
    "zeroLengthContact3D": [
     [
      "ZeroLengthContact3D",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthContactASDimplex": [
+    [
+     "ZeroLengthContactASDimplex",
      "o3seespy/command/element/zero_length.py"
     ]
    ],
@@ -510,6 +1068,12 @@
    "zeroLengthND": [
     [
      "ZeroLengthND",
+     "o3seespy/command/element/zero_length.py"
+    ]
+   ],
+   "zeroLengthRocking": [
+    [
+     "ZeroLengthRocking",
      "o3seespy/command/element/zero_length.py"
     ]
    ],
@@ -1175,16 +1739,70 @@
  },
  "nd_material": {
   "o3": {
+   "3DJ2": [
+    [
+     "J23D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ASDConcrete3D": [
+    [
+     "ASDConcrete3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
    "AcousticMedium": [
     [
      "AcousticMedium",
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "BeamFiber": [
+    [
+     "BeamFiber",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "BeamFiber2d": [
+    [
+     "BeamFiber2d",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "BeamFiber2dPS": [
+    [
+     "BeamFiber2dPS",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "BoundingCamClay": [
     [
      "BoundingCamClay",
      "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "CapPlasticity": [
+    [
+     "CapPlasticity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ConcreteMcftNonlinear5": [
+    [
+     "ConcreteMcftNonlinear5",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ConcreteMcftNonlinear7": [
+    [
+     "ConcreteMcftNonlinear7",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ConcreteS": [
+    [
+     "ConcreteS",
+     "o3seespy/command/nd_material/concrete_walls.py"
     ]
    ],
    "ContactMaterial2D": [
@@ -1229,10 +1847,58 @@
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "ElasticIsotropic3D": [
+    [
+     "ElasticIsotropic3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticIsotropic3DThermal": [
+    [
+     "ElasticIsotropic3DThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "ElasticOrthotropic": [
     [
      "ElasticOrthotropic",
      "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticOrthotropicPlaneStress": [
+    [
+     "ElasticOrthotropicPlaneStress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "ElasticPlaneStress": [
+    [
+     "ElasticPlaneStress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "FAFourSteelPCPlaneStress": [
+    [
+     "FAFourSteelPCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAFourSteelRCPlaneStress": [
+    [
+     "FAFourSteelRCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAPrestressedConcretePlaneStress": [
+    [
+     "FAPrestressedConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "FAReinforceConcretePlaneStress": [
+    [
+     "FAReinforceConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
     ]
    ],
    "FSAM": [
@@ -1247,9 +1913,9 @@
      "o3seespy/command/nd_material/uc_san_diego_ud_soil.py"
     ]
    ],
-   "InitStrainNDMaterial": [
+   "InitStrain": [
     [
-     "InitStrainNDMaterial",
+     "InitStrain",
      "o3seespy/command/nd_material/wrapper.py"
     ]
    ],
@@ -1265,9 +1931,33 @@
      "o3seespy/command/nd_material/wrapper.py"
     ]
    ],
+   "J2BeamFiber": [
+    [
+     "J2BeamFiber",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "J2Plasticity": [
     [
      "J2Plasticity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "J2PlasticityThermal": [
+    [
+     "J2PlasticityThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "J2PlateFibre": [
+    [
+     "J2PlateFibre",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "LinearElasticGGmax": [
+    [
+     "LinearElasticGGmax",
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
@@ -1277,10 +1967,40 @@
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "MaterialCMM": [
+    [
+     "MaterialCMM",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "MinMax": [
+    [
+     "MinMax",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "MultiYieldSurfaceClay": [
+    [
+     "MultiYieldSurfaceClay",
+     "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
    "MultiaxialCyclicPlasticity": [
     [
      "MultiaxialCyclicPlasticity",
      "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "Orthotropic": [
+    [
+     "Orthotropic",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "OrthotropicRAConcrete": [
+    [
+     "OrthotropicRAConcrete",
+     "o3seespy/command/nd_material/concrete_walls.py"
     ]
    ],
    "PM4Sand": [
@@ -1295,6 +2015,12 @@
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "Parallel3D": [
+    [
+     "Parallel3D",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "PlaneStrain": [
     [
      "PlaneStrain",
@@ -1307,10 +2033,22 @@
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "PlaneStressSimplifiedJ2": [
+    [
+     "PlaneStressSimplifiedJ2",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
    "PlaneStressUserMaterial": [
     [
      "PlaneStressUserMaterial",
      "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlasticDamageConcrete3d": [
+    [
+     "PlasticDamageConcrete3d",
+     "o3seespy/command/nd_material/standard.py"
     ]
    ],
    "PlasticDamageConcretePlaneStress": [
@@ -1325,16 +2063,34 @@
      "o3seespy/command/nd_material/standard.py"
     ]
    ],
+   "PlateFiberMaterialThermal": [
+    [
+     "PlateFiberMaterialThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "PlateFromPlaneStress": [
     [
      "PlateFromPlaneStress",
      "o3seespy/command/nd_material/concrete_walls.py"
     ]
    ],
+   "PlateFromPlaneStressThermal": [
+    [
+     "PlateFromPlaneStressThermal",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
    "PlateRebar": [
     [
      "PlateRebar",
      "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "PlateRebarMaterialThermal": [
+    [
+     "PlateRebarMaterialThermal",
+     "o3seespy/command/nd_material/wrapper.py"
     ]
    ],
    "PressureDependMultiYield": [
@@ -1355,10 +2111,40 @@
      "o3seespy/command/nd_material/uc_san_diego_soil.py"
     ]
    ],
+   "PressureDependentElastic3D": [
+    [
+     "PressureDependentElastic3D",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
    "PressureIndependMultiYield": [
     [
      "PressureIndependMultiYield",
      "o3seespy/command/nd_material/uc_san_diego_soil.py"
+    ]
+   ],
+   "PrestressedConcretePlaneStress": [
+    [
+     "PrestressedConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "RAFourSteelPCPlaneStress": [
+    [
+     "RAFourSteelPCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "RAFourSteelRCPlaneStress": [
+    [
+     "RAFourSteelRCPlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "ReinforceConcretePlaneStress": [
+    [
+     "ReinforceConcretePlaneStress",
+     "o3seespy/command/nd_material/concrete_walls.py"
     ]
    ],
    "SAniSandMS": [
@@ -1367,9 +2153,45 @@
      "o3seespy/command/nd_material/uandes_materials.py"
     ]
    ],
-   "stressDensity": [
+   "Series3D": [
+    [
+     "Series3D",
+     "o3seespy/command/nd_material/wrapper.py"
+    ]
+   ],
+   "SmearedSteelDoubleLayer": [
+    [
+     "SmearedSteelDoubleLayer",
+     "o3seespy/command/nd_material/concrete_walls.py"
+    ]
+   ],
+   "StressDensityModel": [
     [
      "StressDensity",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "TruncatedDP": [
+    [
+     "TruncatedDP",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "UVCmultiaxial": [
+    [
+     "UVCmultiaxial",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "UVCplanestress": [
+    [
+     "UVCplanestress",
+     "o3seespy/command/nd_material/standard.py"
+    ]
+   ],
+   "VonPapaDamage": [
+    [
+     "VonPapaDamage",
      "o3seespy/command/nd_material/standard.py"
     ]
    ]

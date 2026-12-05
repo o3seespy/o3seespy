@@ -484,7 +484,7 @@ class PressureDependMultiYield03(NDMaterialBase):
     """
     op_type = 'PressureDependMultiYield03'
 
-    def __init__(self, osi, nd, rho, ref_shear_modul, ref_bulk_modul, friction_ang, peak_shear_stra, ref_press, press_depend_coe, pt_ang, ca, cb, cc, cd, ce, da, db, dc, no_yield_surf=20.0, yield_surf: float=None, liquefac1=1, liquefac2=0., pa=101, s0=1.73):
+    def __init__(self, osi, nd, rho, ref_shear_modul, ref_bulk_modul, friction_ang, peak_shear_stra, ref_press, press_depend_coe, pt_ang, m_type, ca, cb, cc, cd, ce, da, db, dc, no_yield_surf=20, yield_surf=None, liquefac1=1, liquefac2=0., pa=101, s0=1.73):
         """
         Initial method for PressureDependMultiYield03
 
@@ -509,6 +509,9 @@ class PressureDependMultiYield03(NDMaterialBase):
             
         pt_ang: None
             
+        m_type: int
+            Material type flag (mType in OpenSees; 0 is the default behaviour, 1 and 2 select alternative
+            contraction rules).
         ca: None
             
         cb: None
@@ -548,6 +551,7 @@ class PressureDependMultiYield03(NDMaterialBase):
         self.ref_press = ref_press
         self.press_depend_coe = press_depend_coe
         self.pt_ang = pt_ang
+        self.m_type = int(m_type)
         self.ca = ca
         self.cb = cb
         self.cc = cc
@@ -565,7 +569,7 @@ class PressureDependMultiYield03(NDMaterialBase):
         if osi is not None:
             osi.n_mat += 1
             self._tag = osi.n_mat
-        self._parameters = [self.op_type, self._tag, self.nd, self.rho, self.ref_shear_modul, self.ref_bulk_modul, self.friction_ang, self.peak_shear_stra, self.ref_press, self.press_depend_coe, self.pt_ang, self.ca, self.cb, self.cc, self.cd, self.ce, self.da, self.db, self.dc, self.no_yield_surf]
+        self._parameters = [self.op_type, self._tag, self.nd, self.rho, self.ref_shear_modul, self.ref_bulk_modul, self.friction_ang, self.peak_shear_stra, self.ref_press, self.press_depend_coe, self.pt_ang, self.m_type, self.ca, self.cb, self.cc, self.cd, self.ce, self.da, self.db, self.dc, self.no_yield_surf]
         special_pms = ['yield_surf', 'liquefac1', 'liquefac2', 'pa', 's0']
         packets = [True, False, False, False, False]
         for i, pm in enumerate(special_pms):

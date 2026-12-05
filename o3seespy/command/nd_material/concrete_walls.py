@@ -146,48 +146,62 @@ class PlateRebar(NDMaterialBase):
 class PlasticDamageConcretePlaneStress(NDMaterialBase):
     """
     The PlasticDamageConcretePlaneStress NDMaterial Class
-    
-    No documentation is available yet. If you have the manual, please let me know.
+
+    This command is used to construct a plane-stress plastic-damage model for concrete, combining plasticity with
+    separate tensile and compressive damage.
     """
     op_type = 'PlasticDamageConcretePlaneStress'
 
-    def __init__(self, osi, e_mod, nu, ft, fc, beta, ap, an, bn):
+    def __init__(self, osi, e_mod, nu, ft, fc, beta=None, ap=None, an=None, bn=None):
         """
         Initial method for PlasticDamageConcretePlaneStress
 
         Parameters
         ----------
         osi: o3seespy.OpenSeesInstance
-        e_mod: None
-            
-        nu: None
-            
-        ft: None
-            
-        fc: None
-            
-        beta: None
-            
-        ap: None
-            
-        an: None
-            
-        bn: None
-            
+        e_mod: float
+            Elastic modulus
+        nu: float
+            Poisson's ratio
+        ft: float
+            Tensile strength
+        fc: float
+            Compressive strength (positive value)
+        beta: float, optional
+            Plasticity parameter (OpenSees default is 0.6)
+        ap: float, optional
+            Tensile damage evolution parameter (OpenSees default is 0.5)
+        an: float, optional
+            Compressive damage evolution parameter (OpenSees default is 2.0)
+        bn: float, optional
+            Compressive damage evolution parameter (OpenSees default is 0.75).
+            The optional values are positional in OpenSees, so giving a later value also sends the earlier
+            ones with their defaults.
+
+        Examples
+        --------
+        >>> import o3seespy as o3
+        >>> osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+        >>> o3.nd_material.PlasticDamageConcretePlaneStress(osi, e_mod=30000.0, nu=0.2, ft=3.0, fc=30.0, beta=0.6, ap=0.5, an=2.0, bn=0.75)
         """
         self.osi = osi
-        self.e_mod = e_mod
-        self.nu = nu
-        self.ft = ft
-        self.fc = fc
-        self.beta = beta
-        self.ap = ap
-        self.an = an
-        self.bn = bn
+        self.e_mod = float(e_mod)
+        self.nu = float(nu)
+        self.ft = float(ft)
+        self.fc = float(fc)
+        self.beta = None if beta is None else float(beta)
+        self.ap = None if ap is None else float(ap)
+        self.an = None if an is None else float(an)
+        self.bn = None if bn is None else float(bn)
         if osi is not None:
             osi.n_mat += 1
             self._tag = osi.n_mat
-        self._parameters = [self.op_type, self._tag, self.e_mod, self.nu, self.ft, self.fc, self.beta, self.ap, self.an, self.bn]
+        self._parameters = [self.op_type, self._tag, self.e_mod, self.nu, self.ft, self.fc]
+        optional = [self.beta, self.ap, self.an, self.bn]
+        defaults = [0.6, 0.5, 2.0, 0.75]
+        n_opt = max([i + 1 for i, v in enumerate(optional) if v is not None], default=0)
+        for i in range(n_opt):
+            self._parameters.append(defaults[i] if optional[i] is None else optional[i])
         if osi is None:
             self.built = 0
         if osi is not None:

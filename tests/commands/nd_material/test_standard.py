@@ -94,7 +94,7 @@ def test_pm4sand():
 
 def test_stress_density_model():
     osi = o3.OpenSeesInstance(ndm=2, ndf=2)
-    o3.nd_material.StressDensityModel(osi, den=1.8, e_init=0.8, big_a=250.0, n=0.6, nu=0.1, a1=0.58, b1=0.023, a2=230.0, b2=65.0, a3=79.0, b3=16.0, fd=4.0, mu_0=0.22, mu_cyc=0.0, sc=0.0055, big_m=0.607, p_atm=98.1)
+    o3.nd_material.StressDensity(osi, den=1.8, e_init=0.8, big_a=250.0, n=0.6, nu=0.1, a1=0.58, b1=0.023, a2=230.0, b2=65.0, a3=79.0, b3=16.0, fd=4.0, mu_0=0.22, mu_cyc=0.0, sc=0.0055, big_m=0.607, p_atm=98.1)
 
 
 def test_acoustic_medium():
@@ -189,3 +189,13 @@ def test_asd_concrete_3d():
     o3.nd_material.ASDConcrete3D(osi, e_mod=30000.0, nu=0.2, te=[0.0001, 0.0002, 0.001], ts=[3.0, 2.0, 0.1],
                                  td=[0.0, 0.4, 0.97], ce=[0.0005, 0.001, 0.002, 0.006], cs=[15.0, 30.0, 20.0, 3.0],
                                  cd=[0.0, 0.0, 0.3, 0.9])
+
+
+def test_pm4_silt():
+    osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+    o3.nd_material.PM4Silt(osi, g_o=600.0, h_po=0.3, den=1.8, s_u=30.0, p_atm=101.3, nu=0.3)
+
+
+def test_plastic_damage_concrete_plane_stress():
+    osi = o3.OpenSeesInstance(ndm=2, ndf=2)
+    o3.nd_material.PlasticDamageConcretePlaneStress(osi, e_mod=30000.0, nu=0.2, ft=3.0, fc=30.0, beta=0.6, ap=0.5, an=2.0, bn=0.75)

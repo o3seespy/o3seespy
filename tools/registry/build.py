@@ -7,7 +7,13 @@ usage (from the repository root):
 <dir> holds the inputs, normally downloaded from the CI runs:
 * probe_openseespy.json, probe_opensees.json: from probe.py (registry.yaml);
 * tests_openseespy.json: parse_ci.py on the Windows test job of tests.yaml;
-* tests_opensees.json: parse_ci.py on the opensees-backend job.
+* tests_openseespy-linux.json: the same for its ubuntu-latest, 3.12 job;
+* tests_opensees.json: parse_ci.py on the opensees-backend job;
+* optionally <one of those names>_<run>.json from earlier runs (for example
+  a run without the deselect list, which records why the known failures
+  fail): applied first, so the main file wins.
+A test in tests/opensees_backend_known_failures.txt with no result is
+recorded as a failure with the opensees backend.
 Names and o3seespy classes come from tools/registry/names.json (names.py).
 
 One row per name and o3seespy class:
@@ -27,10 +33,15 @@ import sys
 REPO = pathlib.Path(__file__).parent.parent.parent
 NAMES = REPO / 'tools/registry/names.json'
 OUT = REPO / 'docs/opensees_registry.csv'
+KNOWN_FAILURES = REPO / 'tests/opensees_backend_known_failures.txt'
 TEST_DIRS = {'uniaxial_material': 'tests/commands/uniaxial_material',
              'nd_material': 'tests/commands/nd_material',
              'element': 'tests/commands/element'}
 VERSIONS = {'openseespy': 'openseespy 3.8.0.0', 'opensees': 'opensees 0.1.31'}
+# registry column -> (results file, name used in notes)
+RESULTS = {'test_windows': ('tests_openseespy', 'openseespy'),
+           'test_linux': ('tests_openseespy-linux', 'openseespy linux'),
+           'test_windows_opensees': ('tests_opensees', 'opensees')}
 
 
 def load(path):
@@ -57,7 +68,17 @@ def main():
     inputs = pathlib.Path(sys.argv[1])
     names = load(NAMES)
     probe = {b: load(inputs / f'probe_{b}.json') for b in VERSIONS}
-    tests = {b: load(inputs / f'tests_{b}.json') for b in VERSIONS}
+    tests = {}
+    for col, (stem, _) in RESULTS.items():
+        # <stem>.json, plus any <stem>_<run>.json from earlier runs, applied first
+        tests[col] = {}
+        for f in sorted(inputs.glob(f'{stem}_*.json')) + [inputs / f'{stem}.json']:
+            tests[col].update(load(f))
+    # the opensees-backend job deselects its known failures, so they have no result in its log
+    for node in KNOWN_FAILURES.read_text(encoding='utf8').splitlines():
+        node = node.strip()
+        if node and not node.startswith('#'):
+            tests['test_windows_opensees'].setdefault(node, {'result': 'fail', 'note': 'known failure, deselected in CI'})
     rows = []
     for category, d in names.items():
         o3 = d['o3']
@@ -83,11 +104,11 @@ def main():
                     if status[b] == 'removed':
                         notes.append(f'removed from the {b} build')
                 result = {}
-                for b in VERSIONS:
-                    r = tests[b].get(test)
-                    result[b] = r['result'] if r else ('none' if cls else '')
+                for col, (_, label) in RESULTS.items():
+                    r = tests[col].get(test)
+                    result[col] = r['result'] if r else ('none' if cls else '')
                     if r and r['note'] and not any(r['note'] in n for n in notes):
-                        notes.append(f"{b}: {r['note']}")
+                        notes.append(f"{label}: {r['note']}")
                 if len(class_tests) > 1:
                     notes.append('other tests: ' + ', '.join(t.split('::')[1] for t in class_tests[1:]))
                 rows.append({
@@ -98,8 +119,7 @@ def main():
                     'o3seespy_class': f'{category}.{cls}' if cls else '',
                     'o3seespy_file': ffp or '',
                     'test': test,
-                    'test_windows': result['openseespy'],
-                    'test_windows_opensees': result['opensees'],
+                    **result,
                     'notes': '; '.join(notes),
                 })
     with open(OUT, 'w', newline='', encoding='utf8') as fp:
