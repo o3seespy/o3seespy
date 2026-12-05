@@ -26,6 +26,7 @@ tests/commands/element/test_contact.py::test_quad_beam_embed_contact
 tests/commands/element/test_contact.py::test_simple_contact2d
 tests/commands/element/test_contact.py::test_simple_contact3d
 tests/commands/element/test_joint.py::test_lehigh_joint2d
+tests/commands/element/test_link.py::test_inerter
 tests/commands/element/test_link.py::test_linear_elastic_spring
 tests/commands/element/test_misc.py::test_pile_toe3d
 tests/commands/element/test_misc.py::test_pml2d3
