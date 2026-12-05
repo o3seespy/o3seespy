@@ -49,3 +49,18 @@ def test_tz_sand_cpt():
 def test_pyucla():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.PYUCLA(osi, soil_type=1, pult=100.0, y50=0.01, cd=0.3)
+
+
+def test_py_simple2():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.PySimple2(osi, soil_type=1, pult=10.0, y50=0.01, cd=0.1, c=0.0)
+
+
+def test_qz_simple2():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.QzSimple2(osi, qz_type=1, qult=100.0, z50=0.01, suction=0.0, c=0.0)
+
+
+def test_tz_simple2():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TzSimple2(osi, soil_type=1, tult=10.0, z50=0.01, c=0.0)

@@ -242,3 +242,16 @@ def test_cable():
 def test_pipe():
     osi = o3.OpenSeesInstance(ndm=2)
     o3.uniaxial_material.Pipe(osi, points=[[20.0, 200000.0, 0.3, 1.2e-5], [200.0, 190000.0, 0.3, 1.3e-5]])
+
+
+def test_steel01():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.Steel01(osi, fy=300.0, e0=200000.0, b=0.01)
+    o3.uniaxial_material.Steel01(osi, fy=300.0, e0=200000.0, b=0.01, a1=0.0, a2=1.0, a3=0.0, a4=1.0)
+
+
+def test_reinforcing_steel():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.ReinforcingSteel(osi, fy=420.0, fu=620.0, e_mod=200000.0, e_mod_sh=2000.0, eps_sh=0.01, eps_ult=0.1)
+    o3.uniaxial_material.ReinforcingSteel(osi, fy=420.0, fu=620.0, e_mod=200000.0, e_mod_sh=2000.0, eps_sh=0.01, eps_ult=0.1,
+                                          cm_fatigue={'cf': 0.26, 'alpha': 0.506, 'cd': 0.389}, mp_curve={})

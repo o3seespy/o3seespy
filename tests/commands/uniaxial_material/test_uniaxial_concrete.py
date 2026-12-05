@@ -160,3 +160,33 @@ def test_creep():
     osi = o3.OpenSeesInstance(ndm=2)
     other = o3.uniaxial_material.Elastic(osi, e_mod=30000.0)
     o3.uniaxial_material.Creep(osi, other=other, t_d=14.0, epsshu=-0.0005, psish=35.0, tcr=28.0, phiu=2.35, psicr1=0.6, psicr2=10.0, tcast=2.0)
+
+
+def test_frp_confined_concrete02_jacket_c():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.FRPConfinedConcrete02JacketC(osi, fc0=-30.0, ec=25900.0, ec0=-0.002, tfrp=1.0, efrp=230000.0, erup=0.01, big_r=150.0, ft=3.46, ets=1300.0, unit=1)
+
+
+def test_frp_confined_concrete02_ultimate():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.FRPConfinedConcrete02Ultimate(osi, fc0=-30.0, ec=25900.0, ec0=-0.002, fcu=-60.0, ecu=-0.02, ft=3.46, ets=1300.0, unit=1)
+
+
+def test_td_concrete():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TDConcrete(osi, fc=-30.0, fct=3.0, ec=25000.0, beta=0.4, t_d=14.0, epsshu=-0.0005, psish=35.0, tcr=28.0, phiu=2.0, psicr1=0.6, psicr2=10.0, tcast=0.0)
+
+
+def test_td_concrete_exp():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TDConcreteEXP(osi, fc=-30.0, fct=3.0, ec=25000.0, beta=0.4, t_d=14.0, epsshu=-0.0005, psish=35.0, tcr=28.0, epscru=-0.0006, sig_cr=-10.0, psicr1=0.6, psicr2=10.0, tcast=0.0)
+
+
+def test_td_concrete_mc10():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TDConcreteMC10(osi, fc=-30.0, fct=3.0, ec=30000.0, ecm=30000.0, beta=0.4, t_d=7.0, epsba=-0.00006, epsbb=1.0, epsda=-0.0004, epsdb=150.0, phiba=0.5, phibb=1.0, phida=2.0, phidb=0.3, tcast=0.0, cem=1.0)
+
+
+def test_td_concrete_mc10_nl():
+    osi = o3.OpenSeesInstance(ndm=2)
+    o3.uniaxial_material.TDConcreteMC10NL(osi, fc=-30.0, fcu=-6.0, epscu=-0.008, fct=3.0, ec=30000.0, ecm=30000.0, beta=0.4, t_d=7.0, epsba=-0.00006, epsbb=1.0, epsda=-0.0004, epsdb=150.0, phiba=0.5, phibb=1.0, phida=2.0, phidb=0.3, tcast=0.0, cem=1.0)

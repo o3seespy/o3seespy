@@ -715,7 +715,7 @@ class FRPConfinedConcrete02JacketC(UniaxialMaterialBase):
     """
     op_type = 'FRPConfinedConcrete02'
 
-    def __init__(self, osi, fc0, ec, ec0, tfrp, efrp, erup, big_r):
+    def __init__(self, osi, fc0, ec, ec0, tfrp, efrp, erup, big_r, ft, ets, unit):
         """
         Initial method for FRPConfinedConcrete02JacketC
 
@@ -736,6 +736,12 @@ class FRPConfinedConcrete02JacketC(UniaxialMaterialBase):
             Hoop rupture strain of an frp jacket
         big_r: float
             Radius of circular column section
+        ft: float
+            Tensile strength of unconfined concrete (=0.632√(-$fc0(mpa)))
+        ets: float
+            Stiffness of tensile softening (≈ 0.05 ec)
+        unit: int
+            Unit indicator, unit = 1 for si metric units; unit = 0 for us customary units
         """
         self.osi = osi
         self.fc0 = float(fc0)
@@ -745,10 +751,13 @@ class FRPConfinedConcrete02JacketC(UniaxialMaterialBase):
         self.efrp = float(efrp)
         self.erup = float(erup)
         self.big_r = float(big_r)
+        self.ft = float(ft)
+        self.ets = float(ets)
+        self.unit = int(unit)
         if osi is not None:
             osi.n_mat += 1
             self._tag = osi.n_mat
-        self._parameters = [self.op_type, self._tag, self.fc0, self.ec, self.ec0, '-JacketC', self.tfrp, self.efrp, self.erup, self.big_r]
+        self._parameters = [self.op_type, self._tag, self.fc0, self.ec, self.ec0, '-JacketC', self.tfrp, self.efrp, self.erup, self.big_r, self.ft, self.ets, self.unit]
         if osi is None:
             self.built = 0
         if osi is not None:
